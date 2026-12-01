@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelime Çalışması – Seviyeli kelime öğrenme uygulaması</title>
+<meta name="description" content="İngilizce, Türkçe ve Romence kelimeleri kartlar, testler, yazma ve eşleştirme oyunuyla öğren. Başlangıçtan ileri seviyeye 5 seviye, 780 kelime.">
+<meta property="og:title" content="Kelime Çalışması">
+<meta property="og:description" content="Kartlarla öğren, testle pekiştir, oyunla ustalaş. 5 seviye, 780 kelime, 3 dil.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a9d8f'/%3E%3Cpath d='M14 18h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H34l-9 8v-8H14a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z' fill='%23f2b134'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='20' fill='%2317384a'%3EAa%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f1f3;--surface:#fff;--ink:#17384a;--muted:#5b7684;--accent:#f2b134;--accent-ink:#3a2a00;--ok:#2a9d8f;--line:#c9dbe0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10222c;--surface:#183541;--ink:#e6f2f5;--muted:#9bb7c2;--ok:#4cc3b3;--line:#2a4958;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10222c;--surface:#183541;--ink:#e6f2f5;--muted:#9bb7c2;--ok:#4cc3b3;--line:#2a4958;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:800;margin-bottom:6px}
+p{margin:0}
+a{color:inherit}
+.btn{display:inline-block;padding:14px 24px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font:800 17px Nunito,sans-serif;text-decoration:none;border:2px solid var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;font-weight:700;color:var(--muted)}
+.nav .btn{padding:9px 16px;font-size:15px}
+@media (max-width:720px){.nav a.l{display:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-block:56px 64px}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-block:36px 44px}}
+.hero p.lead{font-size:20px;color:var(--muted);margin:18px 0 26px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font:800 30px "Bricolage Grotesque",sans-serif;color:var(--ok)}
+.stats span{font-size:14px;color:var(--muted)}
+.phone{background:var(--surface);border:2px solid var(--line);border-radius:32px;padding:18px;max-width:340px;margin:0 auto;box-shadow:0 10px 0 var(--line)}
+.ring{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.ring svg{flex:none}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{border-radius:16px;padding:12px;font-weight:700;font-size:15px;background:hsl(var(--h) 70% 93%);color:#17384a;border:2px solid hsl(var(--h) 60% 80%)}
+@media (prefers-color-scheme:dark){.cat{background:hsl(var(--h) 35% 24%);border-color:hsl(var(--h) 35% 14%);color:#e6f2f5}}
+.cat i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:hsl(var(--h) 60% 84%);font-style:normal;font-size:22px;margin-bottom:6px}
+@media (prefers-color-scheme:dark){.cat i{background:hsl(var(--h) 40% 34%)}}
+.cat small{display:block;font-weight:600;opacity:.7}
+section{padding:56px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.sub{color:var(--muted);max-width:620px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px}
+.alt .card{background:var(--bg)}
+.card .e{font-size:30px;display:block;margin-bottom:8px}
+.card p{color:var(--muted);font-size:16px}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.step{text-align:center;position:relative;padding-top:4px}
+.step::before{content:"";position:absolute;top:24px;left:-50%;width:100%;height:4px;background:var(--line)}
+.step:first-child::before{display:none}
+.step .d{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 8px;background:var(--surface);border:3px solid var(--ok);font:800 20px "Bricolage Grotesque",sans-serif}
+.step b{display:block;font-size:15px}
+.step span{display:block;font-size:13px;color:var(--muted)}
+@media (max-width:560px){.path{grid-template-columns:1fr;gap:14px}.step{display:flex;gap:14px;text-align:left;align-items:center}.step::before{display:none}.step .d{margin:0;flex:none}}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:700}
+.note{margin-top:16px;color:var(--muted);font-size:15px}
+details{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--ok);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px}
+.final{text-align:center}
+.final p{color:var(--muted);margin:10px auto 24px;max-width:520px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Kelime Çalışması ana sayfa">
+      <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2a9d8f"/><path d="M14 18h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H34l-9 8v-8H14a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#f2b134"/><text x="32" y="38" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#17384a">Aa</text></svg>
+      Kelime Çalışması
+    </a>
+    <a class="l" href="#ozellikler">Özellikler</a>
+    <a class="l" href="#seviyeler">Seviyeler</a>
+    <a class="l" href="#diller">Diller</a>
+    <a class="l" href="#sss">SSS</a>
+    <a class="btn" href="app.html">Uygulamayı aç</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Kelimeleri kartlarla öğren, oyunla pekiştir.</h1>
+    <p class="lead">Başlangıçtan ustalığa uzanan beş seviye. Konulara ayrılmış kelimeler, testler, yazma alıştırması ve eşleştirme oyunu tek yerde.</p>
+    <div class="cta"><a class="btn" href="app.html">Hemen başla</a><a class="btn ghost" href="#ozellikler">Neler var?</a></div>
+    <div class="stats">
+      <div><b>780</b><span>kelime ve ifade</span></div>
+      <div><b>5</b><span>seviye</span></div>
+      <div><b>3</b><span>dil</span></div>
+    </div>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="ring">
+      <svg viewBox="0 0 84 84" width="64" height="64"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="80" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Bricolage Grotesque,sans-serif">62%</text></svg>
+      <div><b>Genel ilerleme</b><br><small style="color:var(--muted)">141 / 228 kelime</small></div>
+    </div>
+    <div class="cats">
+      <div class="cat" style="--h:170"><i>👋</i>Selamlaşma<small>12 / 12</small></div>
+      <div class="cat" style="--h:217"><i>🍎</i>Yiyecek<small>9 / 12</small></div>
+      <div class="cat" style="--h:264"><i>✈️</i>Seyahat<small>5 / 12</small></div>
+      <div class="cat" style="--h:311"><i>💼</i>İş &amp; Ofis<small>2 / 12</small></div>
+    </div>
+  </div>
+</div>
+
+<section class="alt" id="ozellikler">
+  <div class="wrap">
+    <h2>Öğrenmenin dört adımı</h2>
+    <p class="sub">Her konuda aynı yol: önce öğren, sonra sına, yaz ve oyna.</p>
+    <div class="grid">
+      <div class="card"><span class="e">🃏</span><h3>Kartlar</h3><p>Karta dokun, anlamını gör, okunuşunu dinle. Bildiğin kelimeyi "Öğrendim" ile işaretle.</p></div>
+      <div class="card"><span class="e">✅</span><h3>Test</h3><p>Doğru bildiğin kelime bir daha gelmez. Sadece yanlışların tekrar karşına çıkar.</p></div>
+      <div class="card"><span class="e">⌨️</span><h3>Yazma</h3><p>Anlamı görürsün, kelimeyi sen yazarsın. Büyük harf ve özel karakterler önemsenmez.</p></div>
+      <div class="card"><span class="e">🎮</span><h3>Eşleştirme oyunu</h3><p>60 saniyede kelimeleri anlamlarıyla eşleştir. Yanlışların sonraki turlarda geri gelir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="seviyeler">
+  <div class="wrap">
+    <h2>Seviye yolu</h2>
+    <p class="sub">Bir seviyenin %50'sini bitirince sıradaki açılır. Her seviyede günlük hayat, iş, akademik dil ve argo konuları var.</p>
+    <div class="path">
+      <div class="step"><div class="d">1</div><div><b>Başlangıç</b><span>A1–A2 · 228 kelime</span></div></div>
+      <div class="step"><div class="d">2</div><div><b>Orta</b><span>B1–B2 · 144 kelime</span></div></div>
+      <div class="step"><div class="d">3</div><div><b>İleri</b><span>B2–C1 · 192 kelime</span></div></div>
+      <div class="step"><div class="d">4</div><div><b>Uzman</b><span>C1 · 120 kelime</span></div></div>
+      <div class="step"><div class="d">5</div><div><b>Usta</b><span>C2 · 96 kelime</span></div></div>
+    </div>
+    <p class="note">Argo konuları kullanım uyarısıyla gelir. Sert olanlar +18 olarak işaretlidir.</p>
+  </div>
+</section>
+
+<section class="alt" id="diller">
+  <div class="wrap">
+    <h2>Kendi dilinden öğren</h2>
+    <p class="sub">Tek profille ana dilini seç, istediğin kadar dil öğren. Profilinde her dilde hangi seviyede olduğunu görürsün.</p>
+    <div class="langs"><span class="chip">Türkçe</span><span class="chip">English</span><span class="chip">Română</span></div>
+    <p class="note">Üç dilin hepsinde, her çiftte beş seviyenin tamamı açık. Romence kelimeleri yayına almadan önce anadili Romence olan biriyle kontrol ettirmeni öneririz.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Gizli ve kendi cihazında</h2>
+    <p class="sub">Profilin ve ilerlemen yalnızca bu cihazın tarayıcısında saklanır. Şifren özetlenerek saklanır, haftada bir doğrulama istenir. Dil çalışmasını sonlandırmak için şifren sorulur.</p>
+    <div class="grid">
+      <div class="card"><span class="e">🔐</span><h3>Şifreli profil</h3><p>Kendi şifreni oluştur. Unutursan kurtarılamaz, profil sıfırlanır.</p></div>
+      <div class="card"><span class="e">📅</span><h3>Haftalık doğrulama</h3><p>Yedi günde bir şifren sorulur, hesabın başkalarından korunur.</p></div>
+      <div class="card"><span class="e">🌍</span><h3>Çok dil, tek profil</h3><p>Aynı profilde birden fazla dil çalış, her birinin seviyesini ayrı gör.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sss">
+  <div class="wrap">
+    <h2>Sık sorulanlar</h2>
+    <details><summary>Verilerim nerede saklanıyor?</summary><p>Cihazındaki tarayıcı hafızasında. Sunucuya gönderilmez, bu yüzden başka bir cihazda aynı profille giriş yapamazsın.</p></details>
+    <details><summary>Şifremi unutursam ne olur?</summary><p>Şifre kurtarılamaz. "Şifremi unuttum" seçeneği bu cihazdaki profili ve ilerlemeni silip yeniden kayıt olmanı sağlar.</p></details>
+    <details><summary>Argo kelimeler neden var?</summary><p>Gerçek konuşmayı ve dizi, film ve sosyal medyadaki dili anlamak için. Sert argo ve küfür konuları +18 olarak işaretli. Resmî ortamlarda kullanma.</p></details>
+    <details><summary>Telefonumda kullanabilir miyim?</summary><p>Evet. Tarayıcıda aç, menüden "Ana ekrana ekle" ile kısayol oluştur.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Bugün ilk 12 kelimeyle başla</h2>
+    <p>Kayıt olmak bir dakika sürer. Konunu seç, kartları çevir, ilerlemeni izle.</p>
+    <a class="btn" href="app.html">Uygulamayı aç</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Kelime Çalışması. Tüm hakları saklıdır.</div></footer>
+</body>
+</html>
