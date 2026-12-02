@@ -118,8 +118,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.gb.bad{animation:none}}
 .lvup{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:10px 14px;margin:0 0 10px;font-weight:700}
 .lvup .btn{background:var(--surface);color:var(--ink);flex:none}
+.intro{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.intro summary{font-weight:800;cursor:pointer}
+.intro p{margin:6px 0 0;font-size:15px;color:var(--muted)}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a9d8f'/%3E%3Cpath d='M14 18h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H34l-9 8v-8H14a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z' fill='%23f2b134'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='20' fill='%2317384a'%3EAa%3C/text%3E%3C/svg%3E">
+<script src="config.js"></script>
 </head>
 <body>
 <main>
@@ -132,11 +136,31 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <button class="btn main" id="lgo" style="width:100%"></button>
   <button class="btn" id="lforgot" style="width:100%;margin-top:10px"></button>
 </section>
+<section id="lg" hidden>
+  <div class="brand" id="lbrand"><h1 data-t="lgt">Log in</h1></div>
+  <label class="lbl" for="le" data-t="em">Email</label>
+  <input class="inp l" id="le" type="email" autocomplete="email" inputmode="email">
+  <label class="lbl" for="lpw" data-t="pwl">Password</label>
+  <input class="inp l" id="lpw" type="password" autocomplete="current-password">
+  <div class="msg no" id="lgerr" aria-live="polite"></div>
+  <button class="btn main" id="lggo" type="button" style="width:100%" data-t="lgt">Log in</button>
+  <button class="btn" id="lgforgot" type="button" style="width:100%;margin-top:10px" data-t="forgot">Forgot</button>
+  <button class="kbt" id="gosignup" type="button" data-t="noacc"></button>
+</section>
+<section id="ex" hidden>
+  <h2 data-t="ext">Placement test</h2>
+  <p class="sub" data-t="exi"></p>
+  <div id="exq"><div class="count" id="exprog"></div><div class="q" id="exw"></div><div class="opts" id="exo"></div></div>
+  <div id="exr" class="card" style="cursor:default" hidden><p class="hint" data-t="exres"></p><p class="word" id="exlv"></p><button class="btn main" id="exgo" type="button" data-t="exgo"></button></div>
+  <button class="kbt" id="exskip" type="button" data-t="exskip"></button>
+</section>
 <section id="reg" hidden>
   <div class="brand" id="rbrand"><h1 data-t="regt">Hoş geldin</h1></div>
   <p class="sub" data-t="regs">Kayıt ol ve öğrenmeye başla.</p>
   <label class="lbl" for="rn" data-t="rn">Adın</label>
   <input class="inp l" id="rn" type="text" maxlength="30" autocomplete="given-name">
+  <label class="lbl" for="re" data-t="em">E-posta</label>
+  <input class="inp l" id="re" type="email" autocomplete="email" inputmode="email">
   <label class="lbl" for="rp" data-t="pw1">Şifre oluştur</label>
   <input class="inp l" id="rp" type="password" autocomplete="new-password">
   <label class="lbl" for="rp2" data-t="pw2">Şifreyi tekrar yaz</label>
@@ -148,17 +172,21 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p class="msg no" id="rwarn" hidden></p>
   <div class="msg" id="rerr" aria-live="polite"></div>
   <button class="btn main" id="rgo" style="width:100%" data-t="rgo">Başla</button>
-  <p class="hint" data-t="rnote">Bilgilerin yalnızca bu cihazda saklanır.</p>
+  <button class="kbt" id="gologin" type="button" data-t="haveacc"></button>
+  <p class="hint" id="rnote"></p>
 </section>
 <section id="pf" hidden>
   <div class="top"><button class="btn sm" id="pfback" data-t="back">Geri</button><h2 data-t="profile">Profil</h2></div>
   <label class="lbl" for="pn" data-t="rn">Adın</label>
   <input class="inp l" id="pn" type="text" maxlength="30" autocomplete="given-name">
+  <p class="hint" id="pem"></p>
   <div class="lbl" data-t="rnat">Ana dilin</div>
   <div class="chips" id="pnat"></div>
   <div class="lbl" data-t="mylangs">Dillerim</div>
   <div id="plist"></div>
   <p class="hint" id="pv"></p>
+  <button class="btn" id="pxr" type="button" style="width:100%;margin-top:6px" data-t="exretake"></button>
+  <button class="btn" id="plo" type="button" style="width:100%;margin-top:10px" data-t="logout"></button>
 </section>
 <section id="home">
   <div class="brand"><svg viewBox="0 0 64 64" width="52" height="52" role="img" aria-label="Kelime Çalışması logosu"><rect width="64" height="64" rx="16" fill="#2a9d8f"/><path d="M14 18h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H34l-9 8v-8H14a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#f2b134"/><text x="32" y="38" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#17384a">Aa</text></svg><h1 id="ttl">İngilizce Kelime Çalışması</h1></div>
@@ -176,10 +204,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="count" id="ccount"></div>
   <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true" data-t="t1">Kartlar</button><button role="tab" id="t2" aria-selected="false" data-t="t2">Test</button><button role="tab" id="t3" aria-selected="false" data-t="t3">Yazma</button><button role="tab" id="t4" aria-selected="false" data-t="t4">Oyun</button></div>
   <div id="cards">
+    <details class="intro" id="i1" open><summary data-t="i1t"></summary><p data-t="i1"></p></details>
     <button class="card" id="card" aria-live="polite"></button>
     <div class="row"><button class="btn" id="listen" data-t="listen">Dinle</button><button class="btn" id="again" data-t="again">Sonra</button><button class="btn main" id="know" data-t="know">Öğrendim</button></div>
   </div>
   <div id="quiz" hidden>
+    <details class="intro" id="i2" open><summary data-t="i2t"></summary><p data-t="i2"></p></details>
     <div id="qbody"><div class="q" id="qword"></div>
     <p class="sub" style="text-align:center" data-t="qask">Anlamı hangisi?</p>
     <div class="opts" id="opts"></div>
@@ -189,6 +219,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div id="qdone" class="card" style="cursor:default" hidden><p class="word" data-t="done">Tamam!</p><p class="hint" data-t="qdonet"></p><button class="btn main" id="qrs" data-t="restart">Baştan başla</button></div>
   </div>
   <div id="write" hidden>
+    <details class="intro" id="i3" open><summary data-t="i3t"></summary><p data-t="i3"></p></details>
     <div id="wbody"><div class="q" id="wq"></div>
     <p class="sub" style="text-align:center" data-t="wask">İngilizcesini yaz</p>
     <input class="inp" id="wi" type="text" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="İngilizce kelime">
@@ -196,7 +227,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="msg" id="wmsg" aria-live="polite"></div>
     <div class="row"><button class="btn" id="whint" data-t="hint">İpucu</button><button class="btn main" id="wgo">Kontrol et</button></div>
     <div class="kb" id="kb"></div><button class="kbt" id="kbt" type="button"></button></div>
-    <div id="wdone" class="card" style="cursor:default" hidden><p class="word" data-t="done">Tamam!</p><p class="hint" data-t="qdonet"></p><button class="btn main" id="wrs" data-t="restart">Baştan başla</button></div>
+    <div id="wdone" class="card" style="cursor:default" hidden><p class="word" data-t="done">Tamam!</p><p class="hint" data-t="wdonet"></p><button class="btn main" id="wrs" data-t="restart">Baştan başla</button></div>
   </div>
 <div id="game" hidden>
     <div id="gstart" class="card" style="cursor:default"><p class="word" data-t="game">Oyun</p><p class="hint" data-t="grules"></p><p class="hint" id="gbestl"></p><button class="btn main" id="gstartb" data-t="rgo">Başla</button></div>
@@ -244,7 +275,7 @@ var BEG=[
 ["Fiiller","🏃","to go=gitmek|to come=gelmek|to eat=yemek|to drink=içmek|to sleep=uyumak|to read=okumak|to write=yazmak|to speak=konuşmak|to understand=anlamak|to learn=öğrenmek|to want=istemek|to help=yardım etmek"],
 ["Sıfatlar","📏","big=büyük|small=küçük|new=yeni|old=eski|good=iyi|bad=kötü|fast=hızlı|slow=yavaş|easy=kolay|difficult=zor|beautiful=güzel|clean=temiz"],
 ["Zaman","⏰","today=bugün|tomorrow=yarın|yesterday=dün|morning=sabah|evening=akşam|week=hafta|month=ay|year=yıl|always=her zaman|never=asla|sometimes=bazen|now=şimdi"],
-["Günlük Konuşma","💬","hey=hey, selam|wow=vay canına|sure=tabii|okay=tamam|guys=çocuklar, arkadaşlar|kid=çocuk, velet|stuff=şeyler, eşyalar|gotta go=gitmem lazım|see you=görüşürüz|yummy=nefis, lezzetli|oops=eyvah, hay aksi|bye=hoşça kal (günlük)"]
+["Günlük Konuşma","💬","dude=abi, ahbap|bro=kanka|what's up=naber|gonna=-ecek (going to’nun konuşma hali)|wanna=istemek (want to’nun konuşma hali)|gotta=-meli (got to’nun konuşma hali)|ain't=değil (konuşma dili)|nope=hayır (günlük)|yep=evet (günlük)|dang=lanet olsun (hafif)|lame=bayık, sıkıcı|y'all=hepiniz (günlük)"]
 ];
 var MID=[
 ["Günlük Yaşam","🏙️","neighbor=komşu|rent=kira|landlord=ev sahibi|chore=ev işi|errand=ufak iş|queue=kuyruk|crowded=kalabalık|traffic jam=trafik sıkışıklığı|commute=işe gidiş geliş|neighborhood=mahalle|deposit=depozito|furniture=mobilya"],
@@ -257,7 +288,7 @@ var MID=[
 ["Yemek & Restoran","🍽️","recipe=tarif|ingredient=malzeme|appetizer=başlangıç yemeği|dessert=tatlı|bill=hesap|tip=bahşiş|spicy=acı, baharatlı|raw=çiğ|to boil=kaynatmak|to fry=kızartmak|vegetarian=vejetaryen|portion=porsiyon"],
 ["Toplum & Haberler","📺","climate=iklim|recycling=geri dönüşüm|energy=enerji|waste=atık|disaster=felaket|government=hükümet|election=seçim|law=yasa|crime=suç|protest=protesto|population=nüfus|economy=ekonomi"],
 ["Phrasal Verbs","🗣️","to wake up=uyanmak|to look forward to=sabırsızlıkla beklemek|to find out=öğrenmek|to catch up=yetişmek, haberleşmek|to hang out=takılmak|to work out=spor yapmak|to take care of=ilgilenmek|to pick up=almak, toplamak|to show up=ortaya çıkmak|to cheer up=neşelenmek|to fill in=doldurmak|to throw away=atmak"],
-["Günlük Argo","😎","buddy=ahbap, kanka|cool=harika, havalı|awesome=muhteşem|broke=meteliksiz|to chill=rahatlamak, takılmak|to freak out=paniklemek|gonna=-ecek (going to’nun konuşma hali)|wanna=istemek (want to’nun konuşma hali)|no way=olamaz, yok artık|my bad=benim hatam|hang on=bir saniye, bekle|sketchy=şüpheli, güvenilmez"],
+["Günlük Argo","😎","hammered=zil zurna sarhoş|wasted=körkütük sarhoş|buzzed=çakırkeyif|hangover=akşamdan kalma|to puke=kusmak|broke=meteliksiz|to crash=bayılıp uyumak|cheapskate=cimri herif|snitch=ispiyoncu|creep=tekinsiz herif|bummer=can sıkıcı durum|sucker=enayi"],
 ["Sert Argo","😤","damn=lanet olsun|crap=saçmalık, boktan şey|sucks=berbat, rezalet|pissed off=çok sinirli|jerk=pislik herif|loser=ezik|shut up=kapa çeneni|get lost=defol git|screw you=canın cehenneme|bullshit=palavra, saçmalık|piss off=defol (ağır)|what the hell=bu da ne böyle"]
 ];
 var UZM=[
@@ -297,12 +328,12 @@ if(lv<0||lv>4)lv=0;
 function applyLv(){C=LV[lv].c;ALL=[];C.forEach(function(c){c.w.forEach(function(w){ALL.push(w)})});$("sub").textContent=ls(LV[lv])}
 function lvCount(i){return LV[i].all.filter(function(w){return learned[w.k]}).length}
 function lvDone(i){return lvCount(i)/LV[i].all.length>=.5}
-function unlocked(i){return i===0||lvDone(i-1)||lvCount(i)>0}
+function unlocked(i){return i===0||i<=plc()||lvDone(i-1)||lvCount(i)>0}
 function renderLv(){var d=$("lv");d.innerHTML="";LV.forEach(function(L,i){var n=lvCount(i),u=unlocked(i)&&L.all.length>0,pc=L.all.length?Math.round(n/L.all.length*100):0,b=document.createElement("button");b.className="step"+(i===lv?" on":"")+(u?"":" lock")+(i>0&&lvDone(i-1)?" link":"");b.setAttribute("aria-label",L.n+(u?", %"+pc:", "+T("lk")));b.innerHTML='<span class="dot">'+(u?(i+1):"🔒")+'</span><span class="sn">'+ln(L)+'</span><span class="sp">'+(u?"%"+pc:(L.all.length?T("lk"):T("soon")))+'</span>';b.onclick=function(){if(!u){$("lvmsg").textContent=(L.all.length?T("lm")(ln(LV[i-1])):T("soon"));return}$("lvmsg").textContent="";lv=i;try{localStorage.setItem("lvl",i)}catch(e){}applyLv();home()};d.appendChild(b)})}
 var learned={},ci=-1,deck=[],cur=null,flipped=false,answered=false,pool=[];
 var $=function(i){return document.getElementById(i)};
 try{learned=JSON.parse(localStorage.getItem("learned3")||"{}")}catch(e){learned={}}
-function save(){try{localStorage.setItem("learned3",JSON.stringify(learned))}catch(e){}}
+function save(){try{localStorage.setItem("learned3",JSON.stringify(learned))}catch(e){}cloudSoon()}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function cnt(c){return c.w.filter(function(w){return learned[w.k]}).length}
 function home(){
@@ -339,13 +370,13 @@ $("card").onclick=function(){
 function speak(t){try{var u=new SpeechSynthesisUtterance(t.replace(/^to /,""));u.lang=tgt==="tr"?"tr-TR":tgt==="ro"?"ro-RO":"en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 $("listen").onclick=function(){if(cur)speak(cur.en)};
 $("again").onclick=function(){if(cur){deck.push(deck.shift());showCard()}};
-$("know").onclick=function(){if(cur){var was=lvDone(lv);learned[cur.k]=1;save();deck.shift();showCard();var L=LV[lv];if(lv<4&&LV[lv+1].all.length){if(lvCount(lv)>=L.all.length)pend={t:"done",to:lv+1};else if(!was&&lvDone(lv))pend={t:"unlock",to:lv+1}}}};
+$("know").onclick=function(){if(cur){var was=lvDone(lv);learned[cur.k]=1;save();deck.shift();showCard();if(!deck.length&&ci>=0)goNext(1);var L=LV[lv];if(lv<4&&LV[lv+1].all.length){if(lvCount(lv)>=L.all.length)pend={t:"done",to:lv+1};else if(!was&&lvDone(lv))pend={t:"unlock",to:lv+1}}}};
 $("back").onclick=function(){home()};
 var qdeck=[];
 function startQ(){qa=0;qc=0;$("score").textContent="";qdeck=shuffle(ci>=0?C[ci].w:pool);newQ()}
 function newQ(){
   answered=false;$("msg").textContent="";$("next").hidden=true;
-  if(!qdeck.length){$("qbody").hidden=true;$("qdone").hidden=false;return}
+  if(!qdeck.length){$("qbody").hidden=true;$("qdone").hidden=false;goNext(2);return}
   $("qbody").hidden=false;$("qdone").hidden=true;
   var q=qdeck[0],base=ci>=0?C[ci].w:ALL;
   var wrong=shuffle(base.filter(function(w){return w.en!==q.en&&w.tr!==q.tr})).slice(0,3);
@@ -372,7 +403,7 @@ function startW(){wa=0;wc=0;$("wscore").textContent="";wdeck=shuffle(ci>=0?C[ci]
 function nm(t){return t.replace(/[İIı]/g,"i").toLowerCase().replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[ăâ]/g,"a").replace(/î/g,"i").replace(/[șş]/g,"s").replace(/[țţ]/g,"t").replace(/\u2019/g,"'").replace(/[^a-z0-9'? -]/g,"").replace(/\s+/g," ").trim().replace(/^(to|a) /,"")}
 function accept(){return ALL.filter(function(w){return w.tr===wcur.tr})}
 function newW(){buildKb();
-  if(!wdeck.length){$("wbody").hidden=true;$("wdone").hidden=false;wcur=null;return}
+  if(!wdeck.length){$("wbody").hidden=true;$("wdone").hidden=false;wcur=null;goNext(3);return}
   $("wbody").hidden=false;$("wdone").hidden=true;wcur=wdeck[0];wst=0;
   $("wq").textContent=wcur.tr;$("wi").value="";$("wi").disabled=false;
   $("wmsg").textContent="";$("wmsg").className="msg";$("wgo").textContent=T("check");$("wi").focus();
@@ -399,7 +430,7 @@ $("wi").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("wgo").cl
 function tab(n){
   $("cards").hidden=n!==1;$("quiz").hidden=n!==2;$("write").hidden=n!==3;$("game").hidden=n!==4;
   $("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2);$("t3").setAttribute("aria-selected",n===3);$("t4").setAttribute("aria-selected",n===4);
-  if(n!==4&&G.iv)clearInterval(G.iv);if(n===2)startQ();if(n===4)gintro();
+  stg=n;var iv=$("i"+n);if(iv)iv.open=true;if(n!==4&&G.iv)clearInterval(G.iv);if(n===2)startQ();if(n===4)gintro();
   if(n===3)startW();
 }
 $("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};$("t4").onclick=function(){tab(4)};
@@ -437,7 +468,7 @@ var RO=["salut|la revedere|te rog|mulțumesc|îmi pare rău|scuzați-mă|bun ven
 "a merge|a veni|a mânca|a bea|a dormi|a citi|a scrie|a vorbi|a înțelege|a învăța|a vrea|a ajuta",
 "mare|mic|nou|vechi|bun|rău|rapid|lent|ușor|greu|frumos|curat",
 "azi|mâine|ieri|dimineață|seară|săptămână|lună|an|întotdeauna|niciodată|uneori|acum",
-"hei|uau|sigur|bine|băieți|puști|chestii|trebuie să plec|ne vedem|delicios|hopa|pa"].map(function(x){return x.split("|")});
+"frate|frățioare|ce faci|o să|vreau să|trebuie să|nu e|ba nu|da|drace|plicticos|voi toți"].map(function(x){return x.split("|")});
 function mkRo(p,a,ro){return a.map(function(c,ci){return{n:c[0],e:c[1],w:c[2].split("|").map(function(s,i){var q=s.split("=");return{en:ro[ci][i],tr:nat==="tr"?q[1]:q[0],k:"r|"+nat+"|"+q[0]}})}})}
 function ttl(){return nat==="tr"?TL.tr[tgt]+" Kelime Çalışması":nat==="en"?TL.en[tgt]+" Vocabulary Trainer":"Vocabular de "+TL.ro[tgt]}
 function wk(){return nat==="tr"?(tgt==="ro"?"Romencesini yaz":"İngilizcesini yaz"):nat==="en"?"Type it in "+TL.en[tgt]:"Scrie în "+TL.ro[tgt]}
@@ -456,7 +487,7 @@ var ROM=["vecin|chirie|proprietar|treabă casnică|comision|coadă|aglomerat|amb
 "rețetă|ingredient|aperitiv|desert|nota de plată|bacșiș|picant|crud|a fierbe|a prăji|vegetarian|porție",
 "climă|reciclare|energie|deșeuri|dezastru|guvern|alegeri|lege|crimă|protest|populație|economie",
 "a se trezi|a aștepta cu nerăbdare|a afla|a recupera|a petrece timp împreună|a face sport|a se ocupa de|a ridica|a apărea|a se înveseli|a completa|a arunca",
-"amice|mișto|senzațional|lefter|a se relaxa|a intra în panică|o să|vreau să|nu se poate|greșeala mea|stai puțin|dubios",
+"beat criță|pilit|cherchelit|mahmureală|a vomita|lefter|a adormi buștean|zgârcit|pârâcios|tip dubios|dezamăgire|fraier",
 "la naiba|porcărie|e naspa|scos din sărite|nesimțit|ratat|taci din gură|cară-te|du-te naibii|tâmpenii|dispari din fața mea|ce naiba"].map(function(x){return x.split("|")});
 var ROA=["ipoteză|amănunțit|ambiguu|considerabil|fezabil|inevitabil|cuprinzător|dilemă|consecință|presupunere|criteriu|reticent",
 "a negocia|parte interesată|venit|pârghie|fuziune|răspundere|fluctuație de personal|a externaliza|reper|stimulent|faliment|achiziții",
@@ -500,26 +531,31 @@ function cn(n){return nat==="en"?(CN[n]||n):nat==="ro"?(CNR[n]||n):n}
 function applyUi(){Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=T(e.getAttribute("data-t"))});$("ttl").textContent=ttl();document.title=ttl();document.querySelector('[data-t="wask"]').textContent=wk();$("wi").setAttribute("aria-label",T("wl"))}
 function chips(id,cur,list,fn){var d=$(id);d.innerHTML="";list.forEach(function(L){var b=document.createElement("button");b.className="chip";b.textContent=L[1]+(L[2]?" · "+T("soon"):"");b.setAttribute("aria-pressed",L[0]===cur);if(L[2])b.disabled=true;b.onclick=function(){fn(L[0])};d.appendChild(b)})}
 function renderChips(){
-  chips("cnat",rN,[["tr","Türkçe"],["en","English"],["ro","Română"]],function(v){rN=v;if(rT===rN)rT=v==="en"?"tr":"en";nat=rN;tgt=rT;applyUi();renderChips()});
-  chips("ctg",rT,[["en","English"],["tr","Türkçe"],["ro","Română"]],function(v){rT=v;if(rN===rT)rN=v==="tr"?"en":"tr";nat=rN;tgt=rT;applyUi();renderChips()});
+  chips("cnat",rN,[["tr","Türkçe"],["en","English"],["ro","Română"]],function(v){rN=v;if(rT===rN)rT="";try{localStorage.setItem("ui",v)}catch(e){}nat=rN;tgt=rT||"en";applyUi();renderChips();$("rnote").textContent=cloudOn()?T("rnotec"):T("rnote")});
+  chips("ctg",rT,[["en","English"],["tr","Türkçe"],["ro","Română"]],function(v){rT=v;if(rN===rT)rN="";nat=rN||uiPref();tgt=rT;applyUi();renderChips()});
 }
 function showReg(){
   $("home").hidden=true;$("cat").hidden=true;$("pf").hidden=true;$("lock").hidden=true;$("reg").hidden=false;
-  if(P){rN=P.nat;rT=P.tgt;$("rn").value=P.name}else{rN="tr";rT="en"}
-  nat=rN;tgt=rT;applyUi();renderChips();$("rerr").textContent="";$("rwarn").textContent=T("nostore");$("rwarn").hidden=STORE_OK;
+  if(P){rN=P.nat;rT=P.tgt;$("rn").value=P.name}else{rN="";rT=""}
+  nat=rN||uiPref();tgt=rT||"en";$("lg").hidden=true;$("ex").hidden=true;applyUi();renderChips();$("rnote").textContent=cloudOn()?T("rnotec"):T("rnote");$("rerr").textContent="";$("rwarn").textContent=T("nostore");$("rwarn").hidden=STORE_OK;
 }
 $("rgo").onclick=function(){
-  var n=$("rn").value.trim(),a=$("rp").value,b=$("rp2").value,e=$("rerr");
+  var n=$("rn").value.trim(),em=$("re").value.trim().toLowerCase(),a=$("rp").value,b=$("rp2").value,e=$("rerr");
   if(!n){e.textContent=T("rerr");return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){e.textContent=T("ebad");return}
   if(a.length<6){e.textContent=T("pwmin");return}
   if(a!==b){e.textContent=T("pwmatch");return}
-  P={name:n,nat:rN,tgt:rT};
-  setPw(a).then(function(){applyProfile()}).catch(function(){e.textContent="Error"});
+  if(!rN||!rT){e.textContent=T("rlang");return}
+  e.textContent="";
+  var make=function(){P={name:n,email:em,nat:rN,tgt:rT};return setPw(a)};
+  var go=cloudOn()?authCall("signUp",{email:em,password:a,returnSecureToken:true}).then(setSess).then(make).then(cloudPut):make();
+  go.then(function(){applyProfile()}).catch(function(x){e.textContent=authErr(x)});
 };
 $("rn").onkeydown=$("rp").onkeydown=$("rp2").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("rgo").click()}};
 $("prof").onclick=showProfile;
 function applyProfile(){
-  nat=P.nat;tgt=P.tgt;swap=tgt==="tr";$("reg").hidden=true;$("pf").hidden=true;$("lock").hidden=true;rebuild();
+  nat=P.nat;tgt=P.tgt;swap=tgt==="tr";$("reg").hidden=true;$("pf").hidden=true;$("lock").hidden=true;$("lg").hidden=true;$("ex").hidden=true;rebuild();
+  if(!P.place||P.place[pk()]===undefined){showExam();return}
   if(lv<0||lv>4||!unlocked(lv)||!LV[lv].all.length)lv=0;
   applyLv();applyUi();$("hi").textContent=T("hello")+", "+P.name;renderHL();home();
 }
@@ -528,7 +564,7 @@ Object.assign(I.en,{mylangs:"My languages",lvl:"Level",cont:"Continue",nostart:"
 Object.assign(I.ro,{mylangs:"Limbile mele",lvl:"Nivel",cont:"Continuă",nostart:"Neînceput",words:"cuvinte"});
 var LN={tr:{en:"İngilizce",tr:"Türkçe",ro:"Romence"},en:{en:"English",tr:"Turkish",ro:"Romanian"},ro:{en:"Engleză",tr:"Turcă",ro:"Română"}};
 var AU={en:"English",tr:"Türkçe",ro:"Română"};
-function savP(){try{localStorage.setItem("prof",JSON.stringify(P))}catch(e){}}
+function savP(){try{localStorage.setItem("prof",JSON.stringify(P))}catch(e){}cloudSoon()}
 function stats(t){
   var st=tgt,sw=swap;tgt=t;swap=t==="tr";rebuild();
   var hi=0,n=0,tot=0,cnt=0;
@@ -539,7 +575,7 @@ function stats(t){
 function renderHL(){chips("hlang",tgt,["en","tr","ro"].filter(function(t){return t!==nat}).map(function(t){return[t,AU[t]]}),function(v){P.tgt=v;savP();applyProfile()})}
 function showProfile(){
   $("home").hidden=true;$("cat").hidden=true;$("reg").hidden=true;$("pf").hidden=false;
-  $("pn").value=P.name;$("pv").textContent=T("nextv")+new Date((P.last||Date.now())+WEEK).toLocaleDateString(nat==="tr"?"tr-TR":nat==="ro"?"ro-RO":"en-US");renderProfile();
+  $("pn").value=P.name;$("pem").textContent=P.email||"";$("plo").hidden=!(cloudOn()&&SESS);$("pv").textContent=T("nextv")+new Date((P.last||Date.now())+WEEK).toLocaleDateString(nat==="tr"?"tr-TR":nat==="ro"?"ro-RO":"en-US");renderProfile();
 }
 function renderProfile(){
   chips("pnat",P.nat,[["tr","Türkçe"],["en","English"],["ro","Română"]],function(v){
@@ -605,8 +641,8 @@ function resetLang(t){
   save();tgt=st;swap=sw;rebuild();
 }
 function wipe(){
-  ["prof","learned3","lvl"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
-  learned={};P=null;nat="tr";tgt="en";lv=0;$("md").hidden=true;showReg();
+  ["prof","learned3","lvl","sess"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  learned={};P=null;SESS=null;nat="tr";tgt="en";lv=0;$("md").hidden=true;showReg();
 }
 function showLock(m){
   lmode=m;nat=P.nat;tgt=P.tgt;
@@ -734,6 +770,117 @@ function showPend(){
     $("lvupb").onclick=function(){lv=p.to;try{localStorage.setItem("lvl",lv)}catch(e){}applyLv();b.hidden=true;home()}}
   b.hidden=false;
 }
+var stg=1;
+function goNext(from){
+  setTimeout(function(){
+    if(stg!==from||$("cat").hidden||ci<0)return;
+    var ok=from===1?cur===null:from===2?!$("qdone").hidden:!$("wdone").hidden;
+    if(ok)tab(from+1);
+  },1800);
+}
+Object.assign(I.tr,{i1t:"Öğrenme bölümüne hoş geldin!",i1:"Karta dokunarak kelimenin anlamını gör, “Dinle” ile okunuşunu duy. Kelimeyi bildiysen “Öğrendim”, emin değilsen “Sonra” de. Hepsini bitirince Test bölümüne otomatik geçersin.",i2t:"Test bölümüne hoş geldin!",i2:"Yukarıdaki kelimenin eşini aşağıdaki seçenekler arasından bulup doğru olanı işaretle. Doğru bildiğin kelime bir daha gelmez, yanlışların tekrar karşına çıkar. Bitirince Yazma bölümüne geçersin.",i3t:"Yazma bölümüne hoş geldin!",i3:"Yukarıda anlamı verilen kelimeyi öğrendiğin dilde yaz. Takılırsan “İpucu”na bas. Doğru bildiğin kelime bir daha gelmez. Bitirince Oyun bölümüne geçersin.",donet:"Bu konudaki tüm kelimeleri öğrendin. Test bölümüne geçiliyor…",qdonet:"Tüm kelimeleri doğru bildin. Yazma bölümüne geçiliyor…",wdonet:"Tüm kelimeleri doğru yazdın. Oyun bölümüne geçiliyor…",grules:"Oyun bölümüne hoş geldin! 60 saniyede kelimeleri anlamlarıyla eşleştir. Doğru +10, yanlış −5 puan. Yanlışların sonraki turlarda geri gelir."});
+Object.assign(I.en,{i1t:"Welcome to the Learning section!",i1:"Tap the card to see the meaning and use “Listen” to hear it. Tap “Got it” if you know the word or “Later” if you are not sure. When you finish, you move on to the Quiz automatically.",i2t:"Welcome to the Quiz section!",i2:"Find the match for the word above among the options below and tap the correct one. Words you get right do not come back; mistakes return. When you finish, you move on to Typing.",i3t:"Welcome to the Typing section!",i3:"Type the word that matches the meaning shown above. Tap “Hint” if you are stuck. Words you get right do not come back. When you finish, you move on to the Game.",donet:"You have learned every word in this topic. Moving on to the Quiz…",qdonet:"You got every word right. Moving on to Typing…",wdonet:"You typed every word correctly. Moving on to the Game…",grules:"Welcome to the Game section! Match each word with its meaning in 60 seconds. Right +10, wrong −5. Your mistakes come back in later rounds."});
+Object.assign(I.ro,{i1t:"Bun venit la secțiunea de învățare!",i1:"Atinge cardul pentru a vedea sensul și folosește „Ascultă” pentru pronunție. Apasă „Am învățat” dacă știi cuvântul sau „Mai târziu” dacă nu ești sigur. Când termini, treci automat la Test.",i2t:"Bun venit la secțiunea Test!",i2:"Găsește perechea cuvântului de mai sus între opțiunile de mai jos și apasă răspunsul corect. Cuvintele știute nu mai revin, greșelile revin. Când termini, treci la Scriere.",i3t:"Bun venit la secțiunea Scriere!",i3:"Scrie cuvântul care corespunde sensului de mai sus. Apasă „Indiciu” dacă te blochezi. Cuvintele știute nu mai revin. Când termini, treci la Joc.",donet:"Ai învățat toate cuvintele din această temă. Trecem la Test…",qdonet:"Ai răspuns corect la toate cuvintele. Trecem la Scriere…",wdonet:"Ai scris corect toate cuvintele. Trecem la Joc…",grules:"Bun venit la secțiunea Joc! Potrivește fiecare cuvânt cu sensul lui în 60 de secunde. Corect +10, greșit −5. Greșelile revin în rundele următoare."});
+var CLOUD=window.CLOUD_CFG||{apiKey:"",projectId:""},SESS=null;
+try{SESS=JSON.parse(localStorage.getItem("sess")||"null")}catch(e){}
+function cloudOn(){return !!(CLOUD.apiKey&&CLOUD.projectId)}
+function uiPref(){try{return localStorage.getItem("ui")||"en"}catch(e){return "en"}}
+function saveSess(){try{localStorage.setItem("sess",JSON.stringify(SESS))}catch(e){}}
+function jpost(url,body,form){return fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||"ERR");return j})})}
+function authCall(kind,body){return jpost("https://identitytoolkit.googleapis.com/v1/accounts:"+kind+"?key="+CLOUD.apiKey,body)}
+function setSess(j){SESS={uid:j.localId,idToken:j.idToken,refresh:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000,email:j.email};saveSess()}
+function tokenOk(){
+  if(!SESS)return Promise.reject(new Error("NOSESS"));
+  if(Date.now()<SESS.exp-60000)return Promise.resolve(SESS.idToken);
+  return jpost("https://securetoken.googleapis.com/v1/token?key="+CLOUD.apiKey,"grant_type=refresh_token&refresh_token="+encodeURIComponent(SESS.refresh),true).then(function(j){SESS.idToken=j.id_token;SESS.refresh=j.refresh_token;SESS.exp=Date.now()+(+j.expires_in||3600)*1000;saveSess();return SESS.idToken});
+}
+function docUrl(){return "https://firestore.googleapis.com/v1/projects/"+CLOUD.projectId+"/databases/(default)/documents/users/"+SESS.uid}
+function cloudGet(){return tokenOk().then(function(t){return fetch(docUrl(),{headers:{Authorization:"Bearer "+t}})}).then(function(r){if(r.status===404)return null;return r.json().then(function(j){if(!r.ok)throw new Error("GET");var d=j.fields&&j.fields.d&&j.fields.d.stringValue;return d?JSON.parse(d):null})})}
+function cloudPut(){return tokenOk().then(function(t){return fetch(docUrl()+"?updateMask.fieldPaths=d",{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify({P:P,L:learned})}}})})}).then(function(r){if(!r.ok)throw new Error("PUT")})}
+var syncT=null;
+function cloudSoon(){if(!cloudOn()||!SESS||!P)return;clearTimeout(syncT);syncT=setTimeout(function(){cloudPut().catch(function(){})},1200)}
+function authErr(x){
+  var m=(x&&x.message)||"";
+  if(m==="EMAIL_EXISTS")return T("eexists");
+  if(/INVALID_LOGIN|EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_EMAIL|MISSING/.test(m))return T("ecred");
+  if(/WEAK_PASSWORD/.test(m))return T("pwmin");
+  if(/TOO_MANY/.test(m))return T("pwwait");
+  if(/fetch|Network|Load failed/i.test(m))return T("eneterr");
+  return m||"Error";
+}
+Object.assign(I.tr,{em:"E-posta",ebad:"Geçerli bir e-posta yaz.",eexists:"Bu e-posta zaten kayıtlı. Giriş yapmayı dene.",ecred:"E-posta veya şifre yanlış.",eneterr:"Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.",resetsent:"Şifre sıfırlama e-postası gönderildi. Gelen kutunu kontrol et.",rlang:"Lütfen ana dilini ve öğrenmek istediğin dili seç.",lgt:"Giriş yap",noacc:"Hesabın yok mu? Kayıt ol",haveacc:"Zaten hesabın var mı? Giriş yap",rnotec:"Hesabın e-postanla bulutta saklanır; her cihazdan aynı hesaba girersin.",logout:"Çıkış yap",ext:"Seviye belirleme sınavı",exi:"Sana uygun başlangıç seviyesini bulmak için kısa bir sınav. Bilmediğin soruda tahmin etme, “Bilmiyorum”u seç.",exdk:"Bilmiyorum",exres:"Başlangıç seviyen:",exgo:"Bu seviyeden başla",exskip:"Atla, en baştan başla",exretake:"Seviye sınavını tekrar çöz",exp:"Soru"});
+Object.assign(I.en,{em:"Email",ebad:"Enter a valid email.",eexists:"This email is already registered. Try logging in.",ecred:"Wrong email or password.",eneterr:"Could not reach the server. Check your internet connection.",resetsent:"Password reset email sent. Check your inbox.",rlang:"Please choose your native language and the language you want to learn.",lgt:"Log in",noacc:"No account yet? Sign up",haveacc:"Already have an account? Log in",rnotec:"Your account is stored in the cloud under your email, so you get the same account on every device.",logout:"Log out",ext:"Placement test",exi:"A short test to find the right starting level for you. If you do not know an answer, choose “I don't know” instead of guessing.",exdk:"I don't know",exres:"Your starting level:",exgo:"Start at this level",exskip:"Skip, start from the beginning",exretake:"Retake placement test",exp:"Question"});
+Object.assign(I.ro,{em:"E-mail",ebad:"Introdu un e-mail valid.",eexists:"Acest e-mail este deja înregistrat. Încearcă să te autentifici.",ecred:"E-mail sau parolă greșită.",eneterr:"Nu s-a putut contacta serverul. Verifică conexiunea la internet.",resetsent:"E-mailul de resetare a parolei a fost trimis. Verifică inboxul.",rlang:"Alege limba maternă și limba pe care vrei s-o înveți.",lgt:"Autentificare",noacc:"Nu ai cont? Înscrie-te",haveacc:"Ai deja cont? Autentifică-te",rnotec:"Contul tău este păstrat în cloud, pe baza e-mailului, deci ai același cont pe orice dispozitiv.",logout:"Deconectare",ext:"Test de plasare",exi:"Un test scurt pentru a găsi nivelul de start potrivit. Dacă nu știi răspunsul, alege „Nu știu” în loc să ghicești.",exdk:"Nu știu",exres:"Nivelul tău de start:",exgo:"Începe de la acest nivel",exskip:"Sari peste, începe de la început",exretake:"Reia testul de plasare",exp:"Întrebarea"});
+Object.assign(CNR,{"Günlük Yaşam":"Viața de zi cu zi","İş & Kariyer":"Muncă și carieră","Seyahat & Ulaşım":"Călătorii și transport","Teknoloji":"Tehnologie","Sağlık & Spor":"Sănătate și sport","İlişkiler":"Relații","Eğitim":"Educație","Yemek & Restoran":"Mâncare și restaurant","Toplum & Haberler":"Societate și știri","Phrasal Verbs":"Verbe frazale","Günlük Argo":"Argou de zi cu zi","Sert Argo":"Argou dur","Akademik":"Academic","İş Dünyası":"Afaceri","Hukuk & Siyaset":"Drept și politică","Bilim & Teknoloji":"Știință și tehnologie","Sağlık & Psikoloji":"Sănătate și psihologie","Karakter":"Caracter","İleri Fiiller":"Verbe avansate","Deyimler":"Expresii","Ekonomi & Finans":"Economie și finanțe","Toplum & Medya":"Societate și media","Doğa & Çevre":"Natură și mediu","Bağlaçlar":"Conectori","Sanat & Edebiyat":"Artă și literatură","Argo & Konuşma Dili":"Argou și limbaj vorbit","Ağır Argo (+18)":"Argou vulgar (+18)","Akademik Söylem":"Discurs academic","Üst Düzey İş":"Afaceri de nivel înalt","Eleştirel Düşünme":"Gândire critică","Güçlü Sıfatlar":"Adjective puternice","Gelişmiş Fiiller":"Verbe elevate","Medya & Analiz":"Media și analiză","Hukuk & Etik":"Drept și etică","Deyimsel İfadeler":"Expresii idiomatice","İngiliz Argosu":"Argou britanic","Küfür & Argo (+18)":"Injurii și argou (+18)","Edebi Dil":"Limbaj literar","Felsefe":"Filozofie","Ağdalı Fiiller":"Verbe alambicate","Zorlu Sıfatlar":"Adjective dificile","Latince & Kalıplar":"Latină și expresii fixe","Bilim İnsanı":"Cuvintele omului de știință","Siyaset & Güç":"Politică și putere","Anlam İncelikleri":"Nuanțe de sens","Günlük Konuşma":"Conversație zilnică"});
+// ----- login
+function showLogin(){
+  ["home","cat","reg","pf","lock","ex"].forEach(function(i){$(i).hidden=true});$("lg").hidden=false;
+  nat=(P&&P.nat)||rN||uiPref();$("lgerr").textContent="";applyUi();
+}
+$("gologin").onclick=showLogin;
+$("gosignup").onclick=function(){P=null;showReg()};
+$("lggo").onclick=function(){
+  var em=$("le").value.trim().toLowerCase(),pw=$("lpw").value,e=$("lgerr");
+  if(!em||!pw){e.textContent=T("ecred");return}
+  e.textContent="";
+  if(cloudOn()){
+    authCall("signInWithPassword",{email:em,password:pw,returnSecureToken:true}).then(setSess).then(cloudGet).then(function(d){
+      if(d&&d.P){P=d.P;learned=d.L||{}}else{P={name:em.split("@")[0],email:em,nat:uiPref(),tgt:uiPref()==="en"?"tr":"en"};learned={}}
+      P.email=em;nat=P.nat;tgt=P.tgt;lv=plc();try{localStorage.setItem("lvl",lv)}catch(x){}save();return setPw(pw);
+    }).then(cloudPut).then(function(){applyProfile()}).catch(function(x){e.textContent=authErr(x)});
+  }else{
+    var lp=null;try{lp=JSON.parse(localStorage.getItem("prof")||"null")}catch(x){}
+    if(lp&&lp.email===em&&lp.salt){P=lp;checkPw(pw).then(function(ok){if(ok){P.last=Date.now();savP();applyProfile()}else e.textContent=T("ecred")})}
+    else e.textContent=T("ecred");
+  }
+};
+$("lpw").onkeydown=$("le").onkeydown=function(ev){if(ev.key==="Enter"){ev.preventDefault();$("lggo").click()}};
+$("lgforgot").onclick=function(){
+  var em=$("le").value.trim().toLowerCase(),e=$("lgerr");
+  if(cloudOn()){
+    if(!em){e.textContent=T("ebad");return}
+    authCall("sendOobCode",{requestType:"PASSWORD_RESET",email:em}).then(function(){e.textContent=T("resetsent")}).catch(function(x){e.textContent=authErr(x)});
+  }else askPw(T("forgot"),T("forgotq"),wipe,false);
+};
+$("plo").onclick=function(){
+  var done=function(){["prof","learned3","lvl","sess"].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});learned={};P=null;SESS=null;lv=0;showLogin()};
+  (cloudOn()&&SESS?cloudPut():Promise.resolve()).catch(function(){}).then(done);
+};
+// ----- placement exam
+var EX={L:0,q:0,ok:0,used:[],res:0};
+function pk(){return tgt+"|"+nat}
+function plc(){return P&&P.place&&P.place[pk()]!==undefined?P.place[pk()]:0}
+function showExam(){
+  ["home","cat","reg","pf","lock","lg"].forEach(function(i){$(i).hidden=true});
+  $("ex").hidden=false;$("exr").hidden=true;$("exq").hidden=false;$("exskip").hidden=false;
+  EX={L:0,q:0,ok:0,used:[],res:0};applyUi();exAsk();
+}
+function exAsk(){
+  if(EX.q>=4){if(EX.ok>=3&&EX.L<4){EX.L++;EX.q=0;EX.ok=0;EX.used=[]}else return exEnd()}
+  var L=LV[EX.L],w;
+  do{w=L.all[Math.floor(Math.random()*L.all.length)]}while(EX.used.indexOf(w)>=0&&EX.used.length<L.all.length);
+  EX.used.push(w);
+  var wrong=shuffle(L.all.filter(function(x){return x.tr!==w.tr})).slice(0,3);
+  $("exprog").textContent=T("lvl")+" "+(EX.L+1)+" · "+T("exp")+" "+(EX.q+1)+"/4";
+  $("exw").textContent=w.en;
+  var box=$("exo");box.innerHTML="";
+  shuffle([w].concat(wrong)).concat([null]).forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o?o.tr:T("exdk");
+    b.onclick=function(){if(o===w)EX.ok++;EX.q++;exAsk()};
+    box.appendChild(b);
+  });
+}
+function exEnd(){
+  EX.res=EX.L;$("exq").hidden=true;$("exskip").hidden=true;$("exr").hidden=false;
+  $("exlv").textContent=ln(LV[EX.L])+" ("+LV[EX.L].s.split(":")[0]+")";
+}
+function setPlace(L){
+  P.place=P.place||{};P.place[pk()]=L;savP();lv=L;try{localStorage.setItem("lvl",L)}catch(e){}
+  $("ex").hidden=true;applyProfile();
+}
+$("exgo").onclick=function(){setPlace(EX.res)};
+$("exskip").onclick=function(){setPlace(0)};
+$("pxr").onclick=showExam;
 function init(){
   $("rbrand").insertAdjacentHTML("afterbegin",document.querySelector(".brand svg").outerHTML);
   try{P=JSON.parse(localStorage.getItem("prof")||"null")}catch(e){P=null}
