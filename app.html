@@ -4,126 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>İngilizce Kelime Çalışması</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e8f1f3;--surface:#fff;--ink:#17384a;--muted:#5b7684;--accent:#f2b134;--accent-ink:#3a2a00;--ok:#2a9d8f;--bad:#d9603f;--line:#c9dbe0;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10222c;--surface:#183541;--ink:#e6f2f5;--muted:#9bb7c2;--ok:#4cc3b3;--bad:#f08a6c;--line:#2a4958;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10222c;--surface:#183541;--ink:#e6f2f5;--muted:#9bb7c2;--ok:#4cc3b3;--bad:#f08a6c;--line:#2a4958;color-scheme:dark}
+:root{--bg:#F4F6FA;--surface:#FFFFFF;--surface-2:#F8FAFC;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:#E2E8F0;--line-strong:#CBD5E1;--accent:#4F46E5;--accent-hover:#4338CA;--accent-ink:#FFFFFF;--accent-soft:#EEF2FF;--ok:#047857;--ok-soft:#ECFDF5;--bad:#B91C1C;--bad-soft:#FEF2F2;--shadow:0 1px 2px rgba(15,23,42,.05),0 1px 1px rgba(15,23,42,.03);--shadow-lg:0 20px 40px -16px rgba(15,23,42,.35);--radius:14px;--radius-sm:10px;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1120;--surface:#111827;--surface-2:#0F1A2E;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:#243044;--line-strong:#3A4A60;--accent:#6366F1;--accent-hover:#7C7FF5;--accent-ink:#FFFFFF;--accent-soft:rgba(99,102,241,.16);--ok:#34D399;--ok-soft:rgba(52,211,153,.12);--bad:#F87171;--bad-soft:rgba(248,113,113,.12);--shadow:0 1px 2px rgba(0,0,0,.35);--shadow-lg:0 24px 48px -16px rgba(0,0,0,.7);color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.5 Nunito,system-ui,sans-serif}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-main{max-width:520px;margin:0 auto;padding:20px 18px 40px}
-h1{font:800 28px/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
-h2{font:800 24px/1.1 "Bricolage Grotesque",sans-serif;margin:0}
-.sub{color:var(--muted);margin:0 0 14px}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:6px}
-.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
-.count{font-size:14px;color:var(--muted);margin-bottom:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.cat{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
-.cat .e{font-size:28px;display:block}
-.cat b{display:block;font-weight:700;margin-top:4px}
-.cat small{color:var(--muted)}
-.cat .mini{height:6px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
-.cat .mini i{display:block;height:100%;background:var(--ok)}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tabs button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.card{background:var(--surface);border-radius:20px;padding:30px 20px;min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;border:2px solid var(--line);width:100%;font:inherit;color:inherit}
-.word{font:800 42px/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 10px;word-break:break-word}
-.tr{font:800 34px/1.15 "Bricolage Grotesque",sans-serif;color:var(--ok);margin:0}
-.hint{font-size:14px;color:var(--muted);margin-top:14px}
-.row{display:flex;gap:10px;margin-top:14px}
-.btn{flex:1;padding:14px 10px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer}
-.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.sm{flex:0 0 auto;padding:8px 14px}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.opts{display:grid;gap:10px;margin-top:14px}
-.opt{padding:16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 18px Nunito,sans-serif;cursor:pointer;text-align:left}
-.opt.ok{border-color:var(--ok);background:var(--ok);color:#06231f}
-.opt.bad{border-color:var(--bad);background:var(--bad);color:#2b0d03}
-.msg{min-height:26px;margin-top:12px;font-weight:700}
-.q{font:800 38px/1.1 "Bricolage Grotesque",sans-serif;text-align:center;margin:10px 0}
-.done{text-align:center}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100%}
+:lang(ar),[dir=rtl]{font-family:"IBM Plex Sans Arabic",Inter,system-ui,Tahoma,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 56px}
+h1,h2{margin:0;color:var(--ink);letter-spacing:-.015em;font-weight:700}
+h1,h2{font-size:18px}
+p{margin:0}
+button{font-family:inherit}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-:root{--tl:93%;--ts:70%;--il:84%;--bl:36%}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tl:22%;--ts:35%;--il:32%;--bl:62%}}
-:root[data-theme="dark"]{--tl:22%;--ts:35%;--il:32%;--bl:62%}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.hero{display:flex;align-items:center;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:6px 0 14px}
-.hero .count{margin:2px 0 0}
-.cat{--h:200;background:hsl(var(--h) var(--ts) var(--tl));border-color:hsl(var(--h) var(--ts) calc(var(--tl) - 10%))}
-.cat .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:hsl(var(--h) 60% var(--il));font-size:26px;margin-bottom:6px}
-.cat .mini{background:hsl(var(--h) 40% calc(var(--tl) - 9%))}
-.cat .mini i{background:hsl(var(--h) 60% var(--bl))}
-.card{box-shadow:0 6px 0 var(--line)}
-.pop{animation:pop .25s ease}
-@keyframes pop{from{transform:scale(.96);opacity:.6}to{transform:none;opacity:1}}
-.score{text-align:center;font-weight:700;color:var(--muted);min-height:22px}
-@media (prefers-reduced-motion:reduce){.pop{animation:none}}
-.inp{width:100%;padding:16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 22px Nunito,sans-serif;text-align:center;margin-top:6px}
-.inp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
-.path{display:grid;grid-template-columns:repeat(5,1fr);margin:6px 0 6px}
-.step{position:relative;background:none;border:0;color:var(--ink);font:700 12px/1.3 Nunito,sans-serif;padding:0 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.step::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:4px;background:var(--line)}
-.step:first-child::before{display:none}
-.step.link::before{background:var(--ok)}
-.step .dot{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--surface);border:3px solid var(--line);font:800 16px "Bricolage Grotesque",sans-serif}
-.step.link .dot{border-color:var(--ok)}
-.step.on .dot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.step.lock{opacity:.55}
-.step .sp{font-weight:600;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
-.chip{padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--muted);margin-top:12px}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:16px 0 6px}
+.brand{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.brand svg{width:40px;height:40px;flex:none;display:block}
+.who{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:var(--muted)}
+.who b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .chip:disabled{opacity:.5;cursor:default}
-.lbl{font-weight:700;margin-top:8px}
-.inp.l{text-align:left;font-size:18px;margin:6px 0 10px}
-.who{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
-.pcard{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
-.pcard.on{border-color:var(--accent)}
-.pcard>div:first-child{flex:1}
-.pcard small{color:var(--muted)}
-.pcard .mini{height:6px;background:var(--line);border-radius:4px;margin:8px 0 4px;overflow:hidden}
-.pcard .mini i{display:block;height:100%;background:var(--ok)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px;z-index:50}
-.mbox{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px;max-width:420px;width:100%}
-.mbox .inp.l{margin:10px 0 4px}
+.lvup{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--accent-soft);color:var(--accent);border-radius:var(--radius-sm);padding:10px 12px;margin:0 0 12px;font-size:13.5px;font-weight:600}
+.lvup .btn{flex:none;background:var(--surface);color:var(--ink)}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:4px 0 6px}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0 2px;color:var(--ink);text-align:center;cursor:pointer;font-family:inherit}
+.step::before{content:"";position:absolute;top:14px;inset-inline-start:-50%;width:100%;height:2px;background:var(--line)}
+.step:first-child::before{display:none}
+.step.link::before{background:var(--accent)}
+.step .dot{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface);border:2px solid var(--line-strong);color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.step.link .dot{border-color:var(--accent);color:var(--accent)}
+.step.on .dot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step.lock{cursor:not-allowed;opacity:.6}
+.step .sn{font-size:12px;font-weight:600;line-height:1.25}
+.step .sp{font-size:11px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.hero{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 12px}
+.hero b{font-size:15px;font-weight:600;color:var(--ink)}
+.hero .count{margin-top:2px}
+.ring{width:68px;height:68px;flex:none}
+.ring .rt{fill:none;stroke:var(--line);stroke-width:7}
+.ring .rb{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:42px 42px;transition:stroke-dashoffset .6s ease}
+#pct{fill:var(--ink);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:background .15s,border-color .15s,color .15s}
+.btn:hover{border-color:var(--muted)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.main:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.sm{flex:0 0 auto;min-height:34px;padding:0 12px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:default}
+.kbt{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:14px;text-align:start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);cursor:pointer;font-family:inherit;transition:border-color .15s,transform .1s}
+.cat:hover{border-color:var(--line-strong)}
+.cat:active{transform:scale(.99)}
+.cix{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.cat b{font-size:15px;font-weight:600;line-height:1.3;margin-top:4px;padding-inline-end:24px}
+.cat small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mini{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
+.mini i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .4s ease}
+.ck{position:absolute;top:12px;inset-inline-end:12px;width:22px;height:22px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.ck svg{width:13px;height:13px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;margin:0 0 14px}
+.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 6px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.tabs button svg{width:16px;height:16px;flex:none}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.top{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.top h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 18px;text-align:center}
+button.card{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:230px;padding:28px 20px;font-family:inherit;color:inherit;cursor:pointer}
+button.card .hint{margin-top:6px}
+.word{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink);margin:0;word-break:break-word}
+.tr{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--accent);margin:0}
+.q{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2;text-align:center;color:var(--ink);margin:6px 0 2px;word-break:break-word}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;align-items:center;min-height:50px;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;text-align:start;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,background .15s,color .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.score{text-align:center;font-size:13px;font-weight:600;color:var(--muted);min-height:20px;margin-top:10px;font-variant-numeric:tabular-nums}
+.msg{min-height:22px;margin-top:10px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.msg.ok{color:var(--ok)}
 .msg.no{color:var(--bad)}
-.pb{display:flex;flex-direction:column;gap:8px}
-.card .btn{margin-top:14px;width:100%;flex:none}
+.inp{width:100%;min-height:46px;padding:11px 14px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:16px;box-shadow:var(--shadow)}
+.inp::placeholder{color:var(--muted)}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#wi{text-align:center;font-size:20px;font-weight:600;min-height:56px}
 .kb{margin-top:14px;display:grid;gap:6px}
-.kr{display:flex;gap:5px;justify-content:center}
-.kk{flex:1;min-width:0;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 19px Nunito,sans-serif;cursor:pointer;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.kk:active{background:var(--accent);color:var(--accent-ink)}
+.kr{display:flex;gap:4px;justify-content:center}
+.kk{flex:1 1 0;min-width:0;height:42px;padding:0;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 1px 0 var(--line-strong);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.kk:active{background:var(--accent-soft);border-color:var(--accent)}
 .kk.sp{flex:4}
-.kk.fn{flex:1.5;background:var(--line)}
-.kk.ok{flex:1.5;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.kbt{margin-top:10px;background:none;border:0;color:var(--muted);font:700 14px Nunito,sans-serif;text-decoration:underline;cursor:pointer;width:100%}
-.gbar{display:flex;justify-content:space-between;margin-bottom:12px}
-.pill{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 16px;font:800 18px "Bricolage Grotesque",sans-serif}
-.gboard{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gcol{display:grid;gap:10px;align-content:start}
-.gb{padding:14px 8px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer;word-break:break-word}
-.gb.sel{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
-.gb.ok{border-color:var(--ok);background:var(--ok);color:#06231f;opacity:.55}
-.gb.bad{border-color:var(--bad);animation:shake .3s}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.gb.bad{animation:none}}
-.lvup{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:10px 14px;margin:0 0 10px;font-weight:700}
-.lvup .btn{background:var(--surface);color:var(--ink);flex:none}
-.intro{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:10px 14px;margin-bottom:14px}
-.intro summary{font-weight:800;cursor:pointer}
-.intro p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.kk.fn{flex:1.4;background:var(--surface-2);color:var(--ink-2)}
+.kk.ok{flex:1.4;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.intro{background:var(--surface-2);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:var(--radius-sm);padding:10px 14px;margin:0 0 14px}
+.intro summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink);list-style:none}
+.intro summary::-webkit-details-marker{display:none}
+.intro p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.gbar{display:flex;justify-content:space-between;gap:8px;margin:2px 0 12px}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.gboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.gcol{display:grid;gap:8px;align-content:start}
+.gb{min-height:52px;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;text-align:center;cursor:pointer;word-break:break-word;box-shadow:var(--shadow);transition:border-color .15s,background .15s,color .15s}
+.gb:hover{border-color:var(--accent)}
+.gb.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.gb.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);opacity:.75}
+.gb.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pop{animation:pop .2s ease}
+@keyframes pop{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+.pcard{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:10px}
+.pcard.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pcard>div:first-child{flex:1;min-width:0}
+.pcard b{font-size:15px;font-weight:600}
+.pcard small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.pcard .mini{height:6px;margin-top:10px}
+.pb{display:flex;flex-direction:column;gap:6px;flex:none}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;padding:20px;z-index:50}
+.mbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:22px;max-width:400px;width:100%}
+.mbox b{font-size:16px;font-weight:700}
+.mbox .sub{margin:6px 0 4px}
+.mbox .inp{margin-top:8px}
+.mbox .row{margin-top:16px}
+@media (max-width:360px){.word,.q{font-size:26px}.step .sn{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a9d8f'/%3E%3Cpath d='M14 18h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H34l-9 8v-8H14a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z' fill='%23f2b134'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='20' fill='%2317384a'%3EAa%3C/text%3E%3C/svg%3E">
-<script src="config.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%234F46E5'/%3E%3Crect x='12' y='11' width='22' height='26' rx='4' fill='%23FFFFFF' fill-opacity='.38' transform='rotate(-8 23 24)'/%3E%3Crect x='15' y='13' width='22' height='26' rx='4' fill='%23FFFFFF'/%3E%3Crect x='20' y='20' width='12' height='2.8' rx='1.4' fill='%234F46E5'/%3E%3Crect x='20' y='25.4' width='8' height='2.8' rx='1.4' fill='%234F46E5' fill-opacity='.5'/%3E%3C/svg%3E">
 </head>
 <body>
 <main>
@@ -136,17 +148,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <button class="btn main" id="lgo" style="width:100%"></button>
   <button class="btn" id="lforgot" style="width:100%;margin-top:10px"></button>
 </section>
-<section id="lg" hidden>
-  <div class="brand" id="lbrand"><h1 data-t="lgt">Log in</h1></div>
-  <label class="lbl" for="le" data-t="em">Email</label>
-  <input class="inp l" id="le" type="email" autocomplete="email" inputmode="email">
-  <label class="lbl" for="lpw" data-t="pwl">Password</label>
-  <input class="inp l" id="lpw" type="password" autocomplete="current-password">
-  <div class="msg no" id="lgerr" aria-live="polite"></div>
-  <button class="btn main" id="lggo" type="button" style="width:100%" data-t="lgt">Log in</button>
-  <button class="btn" id="lgforgot" type="button" style="width:100%;margin-top:10px" data-t="forgot">Forgot</button>
-  <button class="kbt" id="gosignup" type="button" data-t="noacc"></button>
-</section>
 <section id="ex" hidden>
   <h2 data-t="ext">Placement test</h2>
   <p class="sub" data-t="exi"></p>
@@ -158,9 +159,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="brand" id="rbrand"><h1 data-t="regt">Hoş geldin</h1></div>
   <p class="sub" data-t="regs">Kayıt ol ve öğrenmeye başla.</p>
   <label class="lbl" for="rn" data-t="rn">Adın</label>
-  <input class="inp l" id="rn" type="text" maxlength="30" autocomplete="given-name">
-  <label class="lbl" for="re" data-t="em">E-posta</label>
-  <input class="inp l" id="re" type="email" autocomplete="email" inputmode="email">
+  <input class="inp l" id="rn" type="text" maxlength="20" autocomplete="username" autocapitalize="off">
   <label class="lbl" for="rp" data-t="pw1">Şifre oluştur</label>
   <input class="inp l" id="rp" type="password" autocomplete="new-password">
   <label class="lbl" for="rp2" data-t="pw2">Şifreyi tekrar yaz</label>
@@ -172,37 +171,34 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p class="msg no" id="rwarn" hidden></p>
   <div class="msg" id="rerr" aria-live="polite"></div>
   <button class="btn main" id="rgo" style="width:100%" data-t="rgo">Başla</button>
-  <button class="kbt" id="gologin" type="button" data-t="haveacc"></button>
   <p class="hint" id="rnote"></p>
 </section>
 <section id="pf" hidden>
   <div class="top"><button class="btn sm" id="pfback" data-t="back">Geri</button><h2 data-t="profile">Profil</h2></div>
   <label class="lbl" for="pn" data-t="rn">Adın</label>
-  <input class="inp l" id="pn" type="text" maxlength="30" autocomplete="given-name">
-  <p class="hint" id="pem"></p>
+  <input class="inp l" id="pn" type="text" maxlength="30" autocomplete="username">
   <div class="lbl" data-t="rnat">Ana dilin</div>
   <div class="chips" id="pnat"></div>
   <div class="lbl" data-t="mylangs">Dillerim</div>
   <div id="plist"></div>
   <p class="hint" id="pv"></p>
   <button class="btn" id="pxr" type="button" style="width:100%;margin-top:6px" data-t="exretake"></button>
-  <button class="btn" id="plo" type="button" style="width:100%;margin-top:10px" data-t="logout"></button>
 </section>
 <section id="home">
-  <div class="brand"><svg viewBox="0 0 64 64" width="52" height="52" role="img" aria-label="Kelime Çalışması logosu"><rect width="64" height="64" rx="16" fill="#2a9d8f"/><path d="M14 18h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H34l-9 8v-8H14a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#f2b134"/><text x="32" y="38" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#17384a">Aa</text></svg><h1 id="ttl">İngilizce Kelime Çalışması</h1></div>
+  <div class="brand"><svg class="logo" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#4F46E5"/><rect x="12" y="11" width="22" height="26" rx="4" fill="#FFFFFF" fill-opacity=".38" transform="rotate(-8 23 24)"/><rect x="15" y="13" width="22" height="26" rx="4" fill="#FFFFFF"/><rect x="20" y="20" width="12" height="2.8" rx="1.4" fill="#4F46E5"/><rect x="20" y="25.4" width="8" height="2.8" rx="1.4" fill="#4F46E5" fill-opacity=".5"/></svg><h1 id="ttl">İngilizce Kelime Çalışması</h1></div>
   <div class="who"><b id="hi"></b><button class="btn sm" id="prof" data-t="profile">Profil</button></div>
   <div class="chips" id="hlang"></div>
   <div class="lvup" id="lvup" hidden><span id="lvupt"></span><button class="btn sm" id="lvupb" type="button"></button></div>
   <p class="sub" id="sub"></p>
   <div class="path" id="lv"></div><div class="count" id="lvmsg"></div>
-  <div class="hero"><svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="ring" cx="42" cy="42" r="34" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .6s"/><text id="pct" x="42" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)" font-family="Bricolage Grotesque,sans-serif">0%</text></svg><div><b data-t="progress">Genel ilerleme</b><div class="count" id="count"></div></div></div>
-  <div class="row" style="margin-top:0"><button class="btn main" id="mix" data-t="mix">Karışık test</button><button class="btn main" id="gm" data-t="game">Oyun</button></div>
+  <div class="hero"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle class="rt" cx="42" cy="42" r="34"/><circle class="rb" id="ring" cx="42" cy="42" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/><text id="pct" x="42" y="47" text-anchor="middle">0%</text></svg><div><b data-t="progress">Genel ilerleme</b><div class="count" id="count"></div></div></div>
+  <div class="row" style="margin-top:0"><button class="btn main" id="mix" data-t="mix">Karışık test</button><button class="btn" id="gm" data-t="game">Oyun</button></div>
   <div class="grid" id="grid"></div>
 </section>
 <section id="cat" hidden>
   <div class="top"><button class="btn sm" id="back" data-t="back">Geri</button><h2 id="ctitle"></h2></div>
   <div class="count" id="ccount"></div>
-  <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true" data-t="t1">Kartlar</button><button role="tab" id="t2" aria-selected="false" data-t="t2">Test</button><button role="tab" id="t3" aria-selected="false" data-t="t3">Yazma</button><button role="tab" id="t4" aria-selected="false" data-t="t4">Oyun</button></div>
+  <div class="tabs" id="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="13" rx="2.5"/><path d="M8 4h9a3 3 0 0 1 3 3v9"/></svg><span data-t="t1">Kartlar</span></button><button role="tab" id="t2" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span data-t="t2">Test</span></button><button role="tab" id="t3" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span data-t="t3">Yazma</span></button><button role="tab" id="t4" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-t="t4">Oyun</span></button></div>
   <div id="cards">
     <details class="intro" id="i1" open><summary data-t="i1t"></summary><p data-t="i1"></p></details>
     <button class="card" id="card" aria-live="polite"></button>
@@ -254,7 +250,7 @@ var ADV=[
 ["Bağlaçlar","🧩","nevertheless=yine de|furthermore=dahası|whereas=oysa|albeit=her ne kadar|hence=bu nedenle|moreover=üstelik|notwithstanding=-e rağmen|consequently=sonuç olarak|otherwise=aksi halde|whereby=bu sayede|provided that=şu koşulla ki|as opposed to=-in aksine"],
 ["Sanat & Edebiyat","📚","metaphor=metafor|plot=olay örgüsü|protagonist=başkahraman|masterpiece=başyapıt|irony=ironi|satire=hiciv|narrative=anlatı|symbolism=sembolizm|allegory=alegori|critique=eleştiri|genre=tür|foreshadowing=önceden sezdirme"],
 ["Argo & Konuşma Dili","🔥","to ghost=haber vermeden ortadan kaybolmak|salty=kızgın, huysuz|lit=harika, coşkulu|to flex=gösteriş yapmak|clingy=yapışkan, aşırı bağımlı|vibe=hava, atmosfer|to bail=sıvışmak, vazgeçmek|legit=gerçek, güvenilir|stoked=çok heyecanlı|shady=şüpheli, kaçamak|to slay=harika iş çıkarmak|low-key=gizlice, hafiften"],
-["Ağır Argo (+18)","🤬","asshole=pislik herif (ağır)|bastard=alçak herif, piç (ağır)|shit=bok (ağır)|dumbass=salak (ağır)|jackass=embesil herif|badass=çok sert, efsane adam|to screw up=batırmak|to suck up=yalakalık etmek|freaking=kahrolası (yumuşatılmış küfür)|hell yeah=hem de nasıl, yaşasın|holy shit=vay be, hadi ya (şaşkınlık)|full of it=palavracı"]
+["Ağır Argo (+18)","🤬","asshole=pislik herif (ağır)|bastard=alçak herif, piç (ağır)|shit=bok (ağır)|dumbass=salak (ağır)|jackass=embesil herif|badass=çok sert, efsane adam|to screw up=batırmak|to suck up=yalakalık etmek|freaking=kahrolası (yumuşatılmış küfür)|hell yeah=hem de nasıl, yaşasın|holy shit=vay be, hadi ya (şaşkınlık)|full of it=saçmalıyorsun"]
 ];
 var BEG=[
 ["Selamlaşma","👋","hello=merhaba|goodbye=hoşça kal|please=lütfen|thank you=teşekkürler|sorry=özür dilerim|excuse me=affedersiniz|welcome=hoş geldin|yes=evet|no=hayır|good morning=günaydın|good night=iyi geceler|how are you?=nasılsın?"],
@@ -275,7 +271,7 @@ var BEG=[
 ["Fiiller","🏃","to go=gitmek|to come=gelmek|to eat=yemek|to drink=içmek|to sleep=uyumak|to read=okumak|to write=yazmak|to speak=konuşmak|to understand=anlamak|to learn=öğrenmek|to want=istemek|to help=yardım etmek"],
 ["Sıfatlar","📏","big=büyük|small=küçük|new=yeni|old=eski|good=iyi|bad=kötü|fast=hızlı|slow=yavaş|easy=kolay|difficult=zor|beautiful=güzel|clean=temiz"],
 ["Zaman","⏰","today=bugün|tomorrow=yarın|yesterday=dün|morning=sabah|evening=akşam|week=hafta|month=ay|year=yıl|always=her zaman|never=asla|sometimes=bazen|now=şimdi"],
-["Günlük Konuşma","💬","dude=abi, ahbap|bro=kanka|what's up=naber|gonna=-ecek (going to’nun konuşma hali)|wanna=istemek (want to’nun konuşma hali)|gotta=-meli (got to’nun konuşma hali)|ain't=değil (konuşma dili)|nope=hayır (günlük)|yep=evet (günlük)|dang=lanet olsun (hafif)|lame=bayık, sıkıcı|y'all=hepiniz (günlük)"]
+["Günlük Konuşma","💬","dude=abi, ahbap|bro=kanka|what's up=naber|gonna=-acak / -ecek (going to’nun konuşma hali)|wanna=istemek (want to’nun konuşma hali)|gotta=-malı / -meli (got to’nun konuşma hali)|ain't=değil (konuşma dili)|nope=hayır (günlük)|yep=evet (günlük)|dang=lanet olsun (hafif)|lame=sıkıcı, havasız|y'all=hepiniz (günlük)"]
 ];
 var MID=[
 ["Günlük Yaşam","🏙️","neighbor=komşu|rent=kira|landlord=ev sahibi|chore=ev işi|errand=ufak iş|queue=kuyruk|crowded=kalabalık|traffic jam=trafik sıkışıklığı|commute=işe gidiş geliş|neighborhood=mahalle|deposit=depozito|furniture=mobilya"],
@@ -293,19 +289,19 @@ var MID=[
 ];
 var UZM=[
 ["Akademik Söylem","📑","to postulate=öne sürmek|to corroborate=doğrulamak|empirical=deneysel|paradigm=paradigma|discrepancy=tutarsızlık|to refute=çürütmek|nuance=ince ayrıntı|premise=öncül|to extrapolate=tahmini genişletmek|coherent=tutarlı|rigorous=sıkı, titiz|plausible=akla yatkın"],
-["Üst Düzey İş","📊","fiduciary=mütevelli|to diversify=çeşitlendirmek|due diligence=durum tespiti|scalable=ölçeklenebilir|synergy=sinerji|equity=özkaynak|to downsize=küçülmek|monopoly=tekel|lucrative=kârlı|insolvent=ödeme güçsüz|to mandate=zorunlu kılmak|overhead=genel gider"],
+["Üst Düzey İş","📊","fiduciary=güvene dayalı, emanetçi|to diversify=çeşitlendirmek|due diligence=gerekli özen, ön inceleme|scalable=ölçeklenebilir|synergy=sinerji|equity=özkaynak|to downsize=küçülmek|monopoly=tekel|lucrative=kârlı|insolvent=ödeme güçsüz|to mandate=zorunlu kılmak|overhead=genel gider"],
 ["Eleştirel Düşünme","🧩","bias=yanlılık|fallacy=safsata|to infer=çıkarım yapmak|skeptical=şüpheci|objective=nesnel|subjective=öznel|to rationalize=mantıklı göstermek|anomaly=anomali|to deduce=sonuç çıkarmak|implicit=örtük|explicit=açık|correlation=ilinti"],
 ["Güçlü Sıfatlar","💎","ubiquitous=her yerde bulunan|ephemeral=geçici|pragmatic=pratik, gerçekçi|reclusive=münzevi|tenacious=azimli|frugal=tutumlu|eloquent=belagatli|obscure=az bilinen|redundant=gereksiz|lenient=hoşgörülü|pernicious=sinsi zararlı|austere=sade, çetin"],
 ["Gelişmiş Fiiller","🎯","to exacerbate=kötüleştirmek|to circumvent=dolanmak|to substantiate=kanıtlamak|to perpetuate=sürdürmek|to ameliorate=iyileştirmek|to deplete=tüketmek|to coerce=zorlamak|to relinquish=bırakmak|to reiterate=yeniden vurgulamak|to precipitate=tetiklemek|to captivate=büyülemek|to allocate=tahsis etmek"],
 ["Medya & Analiz","🎙️","rhetoric=retorik|discourse=söylem|sensationalism=sansasyonelcilik|to disseminate=yaymak|credibility=güvenilirlik|polarization=kutuplaşma|surveillance=gözetim|anonymity=anonimlik|pundit=yorumcu|scoop=sürpriz haber|editorial=başyazı|hype=abartılı reklam"],
 ["Hukuk & Etik","🏛️","accountability=hesap verebilirlik|negligence=ihmal|to litigate=dava etmek|precedent=emsal|statute=kanun|to indict=suçlamak|clemency=af|liable=sorumlu|loophole=yasal boşluk|to abide by=uymak|due process=hukuki süreç|perjury=yalan yere yemin"],
 ["Deyimsel İfadeler","🗝️","a blessing in disguise=gizli nimet|the tip of the iceberg=buzdağının görünen yüzü|to beat around the bush=lafı dolandırmak|a double-edged sword=iki ucu keskin kılıç|to read between the lines=satır aralarını okumak|at the drop of a hat=çekinmeden hemen|to burn the midnight oil=gece geç saate kadar çalışmak|a drop in the ocean=devede kulak|to play devil’s advocate=şeytanın avukatlığını yapmak|to cut corners=kestirmeden gitmek|the elephant in the room=görmezden gelinen sorun|to go the extra mile=fazladan çaba göstermek"],
-["İngiliz Argosu","🇬🇧","knackered=bitkin|gutted=çok üzgün|chuffed=çok memnun|to nick=çalmak|quid=sterlin|mate=dost, ahbap|dodgy=şüpheli, riskli|cheesy=bayık, klişe|cheeky=küstah ama sevimli|gobsmacked=şaşkına dönmüş|skint=meteliksiz|to blag=dil dökerek elde etmek"],
+["İngiliz Argosu","🇬🇧","knackered=bitkin|gutted=çok üzgün|chuffed=çok memnun|to nick=çalmak|quid=sterlin|mate=dost, ahbap|dodgy=şüpheli, riskli|cheesy=bayağı, klişe|cheeky=küstah ama sevimli|gobsmacked=şaşkına dönmüş|skint=meteliksiz|to blag=dil dökerek elde etmek"],
 ["Küfür & Argo (+18)","🔞","to fuck up=mahvetmek (çok ağır)|fucking=lanet olası (çok ağır vurgu küfrü)|WTF=bu da ne be (kısaltma, ağır)|dick=pislik herif (çok kaba)|prick=sinir bozucu herif (ağır)|douchebag=iğrenç herif (ağır)|scumbag=alçak herif (ağır)|bollocks=saçmalık (İngiliz, ağır)|wanker=aptal herif (İngiliz, çok kaba)|bugger off=defol (İngiliz)|sod off=defol git (İngiliz)|arse=kıç, pislik (İngiliz, kaba)"]
 ];
 var USTA=[
 ["Edebi Dil","🪶","ineffable=anlatılamaz|serendipity=tatlı rastlantı|liminal=eşiksel|sonorous=gür sesli|pellucid=berrak|evanescent=çabuk silinen|mellifluous=tatlı sesli|ethereal=hafif, ruhani|quixotic=hayalperest|laconic=az sözlü|sublime=yüce|halcyon=huzurlu"],
-["Felsefe","🤔","ontology=varlık bilimi|epistemology=bilgi kuramı|dialectic=diyalektik|solipsism=tekbencilik|determinism=gerekircilik|nihilism=hiççilik|empiricism=deneycilik|teleology=erekbilim|existential=varoluşsal|axiom=belit|dichotomy=ikilik|pragmatism=pragmatizm"],
+["Felsefe","🤔","ontology=varlık bilimi|epistemology=bilgi kuramı|dialectic=diyalektik|solipsism=tekbencilik|determinism=belirlenimcilik|nihilism=hiççilik|empiricism=deneycilik|teleology=erekbilim|existential=varoluşsal|axiom=belit|dichotomy=ikilik|pragmatism=pragmatizm"],
 ["Ağdalı Fiiller","🖋️","to obfuscate=anlaşılmaz kılmak|to expound=ayrıntılı açıklamak|to vindicate=haklı çıkarmak|to exonerate=temize çıkarmak|to eschew=sakınmak|to cajole=tatlı dille ikna etmek|to inculcate=aşılamak|to mollify=yatıştırmak|to placate=gönlünü almak|to extricate=kurtarmak|to proliferate=hızla çoğalmak|to ostracize=dışlamak"],
 ["Zorlu Sıfatlar","🧗","sycophantic=dalkavuk|recalcitrant=dikbaşlı|ostentatious=gösterişçi|magnanimous=yüce gönüllü|insidious=sinsi|perfunctory=baştan savma|obsequious=yaltaklanan|intransigent=uzlaşmaz|clandestine=gizli|abstruse=anlaşılması güç|fastidious=müşkülpesent|ineluctable=önlenemez"],
 ["Latince & Kalıplar","📜","inasmuch as=-dığı için|insofar as=-dığı ölçüde|ipso facto=kendiliğinden|a priori=önsel|versus=karşısında|per se=başlı başına|de facto=fiilî|bona fide=iyi niyetli|status quo=mevcut durum|ad hoc=o anlık|mutatis mutandis=gerekli değişikliklerle|pro bono=karşılıksız"],
@@ -329,11 +325,11 @@ function applyLv(){C=LV[lv].c;ALL=[];C.forEach(function(c){c.w.forEach(function(
 function lvCount(i){return LV[i].all.filter(function(w){return learned[w.k]}).length}
 function lvDone(i){return lvCount(i)/LV[i].all.length>=.5}
 function unlocked(i){return i===0||i<=plc()||lvDone(i-1)||lvCount(i)>0}
-function renderLv(){var d=$("lv");d.innerHTML="";LV.forEach(function(L,i){var n=lvCount(i),u=unlocked(i)&&L.all.length>0,pc=L.all.length?Math.round(n/L.all.length*100):0,b=document.createElement("button");b.className="step"+(i===lv?" on":"")+(u?"":" lock")+(i>0&&lvDone(i-1)?" link":"");b.setAttribute("aria-label",L.n+(u?", %"+pc:", "+T("lk")));b.innerHTML='<span class="dot">'+(u?(i+1):"🔒")+'</span><span class="sn">'+ln(L)+'</span><span class="sp">'+(u?"%"+pc:(L.all.length?T("lk"):T("soon")))+'</span>';b.onclick=function(){if(!u){$("lvmsg").textContent=(L.all.length?T("lm")(ln(LV[i-1])):T("soon"));return}$("lvmsg").textContent="";lv=i;try{localStorage.setItem("lvl",i)}catch(e){}applyLv();home()};d.appendChild(b)})}
+function renderLv(){var d=$("lv");d.innerHTML="";LV.forEach(function(L,i){var n=lvCount(i),u=unlocked(i)&&L.all.length>0,pc=L.all.length?Math.round(n/L.all.length*100):0,b=document.createElement("button");b.className="step"+(i===lv?" on":"")+(u?"":" lock")+(i>0&&lvDone(i-1)?" link":"");b.setAttribute("aria-label",L.n+(u?", %"+pc:", "+T("lk")));b.innerHTML='<span class="dot">'+(u?(i+1):"<svg viewBox='0 0 24 24' width='13' height='13' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4'/></svg>")+'</span><span class="sn">'+ln(L)+'</span><span class="sp">'+(u?pc+"%":(L.all.length?T("lk"):T("soon")))+'</span>';b.onclick=function(){if(!u){$("lvmsg").textContent=(L.all.length?T("lm")(ln(LV[i-1])):T("soon"));return}$("lvmsg").textContent="";lv=i;try{localStorage.setItem("lvl",i)}catch(e){}applyLv();home()};d.appendChild(b)})}
 var learned={},ci=-1,deck=[],cur=null,flipped=false,answered=false,pool=[];
 var $=function(i){return document.getElementById(i)};
 try{learned=JSON.parse(localStorage.getItem("learned3")||"{}")}catch(e){learned={}}
-function save(){try{localStorage.setItem("learned3",JSON.stringify(learned))}catch(e){}cloudSoon()}
+function save(){try{localStorage.setItem("learned3",JSON.stringify(learned))}catch(e){}}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function cnt(c){return c.w.filter(function(w){return learned[w.k]}).length}
 function home(){
@@ -345,21 +341,21 @@ function home(){
   C.forEach(function(c,i){
     var b=document.createElement("button");b.className="cat";
     var n=cnt(c);
-    b.style.setProperty("--h",(i*47+170)%360);b.innerHTML='<span class="ic">'+c.e+'</span><b>'+cn(c.n)+'</b><small>'+n+' / '+c.w.length+'</small><div class="mini"><i style="width:'+(n/c.w.length*100)+'%"></i></div>';
+    b.innerHTML='<span class="cix">'+String(i+1).padStart(2,"0")+'</span>'+(n&&n===c.w.length?'<span class="ck">'+CKSVG+'</span>':'')+'<b>'+cn(c.n)+'</b><small>'+n+' / '+c.w.length+' '+T("words")+'</small><div class="mini"><i style="width:'+(n/c.w.length*100)+'%"></i></div>';
     b.onclick=function(){openCat(i,1)};g.appendChild(b);
   });
 }
 function openCat(i,t){
   ci=i;var c=C[i];
   $("home").hidden=true;$("cat").hidden=false;
-  $("ctitle").textContent=c.e+" "+cn(c.n);
-  deck=shuffle(c.w.filter(function(w){return !learned[w.k]}));
+  $("ctitle").textContent=cn(c.n);
+  deck=shuffle(c.w.filter(function(w){return !learned[w.k]}));cardsOld=!deck.length;
   tab(t);showCard();
 }
 function ccount(){var c=C[ci];if(c)$("ccount").textContent=cnt(c)+" / "+c.w.length+T("lc")}
 function showCard(){
   ccount();var c=$("card");
-  if(!deck.length){cur=null;c.innerHTML='<div class="done"><p class="word">'+T("done")+'</p><p class="hint">'+T("donet")+'</p></div>';return}
+  if(!deck.length){cur=null;c.innerHTML='<div class="done"><p class="word">'+T("done")+'</p><p class="hint">'+T(cardsOld?"donea":"donet")+'</p></div>';return}
   cur=deck[0];flipped=false;
   c.innerHTML='<p class="word">'+cur.en+'</p><p class="hint">'+T("tap")+'</p>';
 }
@@ -367,7 +363,7 @@ $("card").onclick=function(){
   if(!cur)return;flipped=!flipped;var cd=$("card");cd.classList.remove("pop");void cd.offsetWidth;cd.classList.add("pop");
   $("card").innerHTML=flipped?'<p class="tr">'+cur.tr+'</p><p class="hint">'+cur.en+'</p>':'<p class="word">'+cur.en+'</p><p class="hint">'+T("tap")+'</p>';
 };
-function speak(t){try{var u=new SpeechSynthesisUtterance(t.replace(/^to /,""));u.lang=tgt==="tr"?"tr-TR":tgt==="ro"?"ro-RO":"en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){try{var u=new SpeechSynthesisUtterance(t.replace(/^to /,""));u.lang=tgt==="tr"?"tr-TR":tgt==="ar"?"ar-SA":"en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 $("listen").onclick=function(){if(cur)speak(cur.en)};
 $("again").onclick=function(){if(cur){deck.push(deck.shift());showCard()}};
 $("know").onclick=function(){if(cur){var was=lvDone(lv);learned[cur.k]=1;save();deck.shift();showCard();if(!deck.length&&ci>=0)goNext(1);var L=LV[lv];if(lv<4&&LV[lv+1].all.length){if(lvCount(lv)>=L.all.length)pend={t:"done",to:lv+1};else if(!was&&lvDone(lv))pend={t:"unlock",to:lv+1}}}};
@@ -400,7 +396,7 @@ $("qrs").onclick=startQ;
 $("next").onclick=newQ;
 var wcur=null,wst=0,wa=0,wc=0,wdeck=[];
 function startW(){wa=0;wc=0;$("wscore").textContent="";wdeck=shuffle(ci>=0?C[ci].w:pool);newW()}
-function nm(t){return t.replace(/[İIı]/g,"i").toLowerCase().replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[ăâ]/g,"a").replace(/î/g,"i").replace(/[șş]/g,"s").replace(/[țţ]/g,"t").replace(/\u2019/g,"'").replace(/[^a-z0-9'? -]/g,"").replace(/\s+/g," ").trim().replace(/^(to|a) /,"")}
+function nm(t){return t.replace(/[İI]/g,"i").replace(/ı/g,"i").toLowerCase().replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[ăâ]/g,"a").replace(/î/g,"i").replace(/[șş]/g,"s").replace(/[țţ]/g,"t").replace(/\u2019/g,"'").replace(/[?!.,]/g,"").replace(/[^a-z0-9'\- ]/g,"").replace(/\s+/g," ").trim().replace(/^-+/,"").replace(/^(to|a) /,"")}
 function accept(){return ALL.filter(function(w){return w.tr===wcur.tr})}
 function newW(){buildKb();
   if(!wdeck.length){$("wbody").hidden=true;$("wdone").hidden=false;wcur=null;goNext(3);return}
@@ -411,14 +407,14 @@ function newW(){buildKb();
 $("whint").onclick=function(){
   if(!wcur||wst)return;
   $("wmsg").className="msg";
-  $("wmsg").textContent=T("hintp")+wcur.en.split("").map(function(c,i){return i===0?c:(/[A-Za-z]/.test(c)?"_":c)}).join(" ");
+  $("wmsg").textContent=T("hintp")+wcur.en.split("").map(function(c,i){return i===0?c:(/\p{L}/u.test(c)?"_":c)}).join(" ");
   $("wi").focus();
 };
 $("wgo").onclick=function(){
   if(!wcur)return;
   if(wst){newW();return}
-  var v=nm($("wi").value);if(!v)return;
-  wa++;var ac=accept(),ok=ac.some(function(w){return w.en.split(", ").some(function(x){return nm(x)===v})||nm(w.en)===v});
+  var v=norm($("wi").value);if(!v)return;
+  wa++;var ac=accept(),ok=ac.some(function(w){return altsOf(w.en).some(function(x){return norm(x)===v})});
   var m=$("wmsg");
   if(ok){wc++;wdeck.shift();m.className="msg ok";m.textContent=T("ok")}
   else{m.className="msg no";m.textContent=T("ans")+ac.map(function(w){return w.en}).join(" / ");wdeck.shift();wdeck.splice(Math.min(2,wdeck.length),0,wcur)}
@@ -439,9 +435,9 @@ $("mix").onclick=function(){
   pool=l.length>=4?l:ALL;ci=-1;
   $("home").hidden=true;$("cat").hidden=false;
   $("ctitle").textContent=T("mix");$("ccount").textContent=l.length>=4?T("fl"):T("fa");
-  $("t1").hidden=true;$("t2").hidden=true;$("t3").hidden=true;$("t4").hidden=true;tab(2);
+  $("tabs").hidden=true;$("t1").hidden=true;$("t2").hidden=true;$("t3").hidden=true;$("t4").hidden=true;tab(2);
 };
-var _h=home;home=function(){$("t1").hidden=false;$("t2").hidden=false;$("t3").hidden=false;$("t4").hidden=false;doPend();_h();showPend()};
+var _h=home;home=function(){$("tabs").hidden=false;$("t1").hidden=false;$("t2").hidden=false;$("t3").hidden=false;$("t4").hidden=false;doPend();_h();showPend()};
 $("back").onclick=function(){home()};
 var nat="tr",tgt="en",P=null,rN="tr",rT="en",swap=false;
 var I={tr:{title:"İngilizce Kelime Çalışması",progress:"Genel ilerleme",mix:"Karışık test",back:"Geri",t1:"Kartlar",t2:"Test",t3:"Yazma",listen:"Dinle",again:"Sonra",know:"Öğrendim",qask:"Anlamı hangisi?",next:"Sıradaki soru",wask:"İngilizcesini yaz",wl:"İngilizce kelime",hint:"İpucu",check:"Kontrol et",tap:"Anlamı için karta dokun",done:"Tamam!",donet:"Bu konudaki tüm kelimeleri öğrendin. Test sekmesinde pekiştir.",lc:" kelime öğrenildi",ok:"Doğru!",ans:"Doğrusu: ",sc:"Doğru: ",hintp:"İpucu: ",fl:"Öğrendiğin kelimelerden",fa:"Tüm kelimelerden",lk:"Kilitli",lm:function(n){return "Önce "+n+" seviyesinin %50’sini tamamla."},hello:"Merhaba",profile:"Profil",regt:"Hoş geldin",regs:"Kayıt ol ve öğrenmeye başla.",rn:"Adın",rnat:"Ana dilin",rtg:"Öğrenmek istediğin dil",rgo:"Başla",rnote:"Bilgilerin yalnızca bu cihazda saklanır.",rerr:"Lütfen adını yaz.",soon:"yakında"},
@@ -455,7 +451,7 @@ var RO=["salut|la revedere|te rog|mulțumesc|îmi pare rău|scuzați-mă|bun ven
 "apă|ceai|cafea|lapte|suc|bere|vin|limonadă|cola|gheață|pahar|sticlă",
 "serviciu|birou|șef|coleg|ședință|salariu|director|angajat|companie|e-mail|termen limită|interviu",
 "mamă|tată|soră|frate|fiu|fiică|bunică|bunic|unchi|mătușă|văr|părinți",
-"cap|ochi|ureche|nas|gură|mână|braț|picior|laba piciorului|spate|inimă|păr",
+"cap|ochi|ureche|nas|gură|mână|braț|picior|picior|spate|inimă|păr",
 "ușă|fereastră|bucătărie|dormitor|baie|masă|scaun|pat|cheie|acoperiș|podea|grădină",
 "profesor|elev|lecție|temă|examen|pix|caiet|bancă|bibliotecă|întrebare|răspuns|notă",
 "bilet|pașaport|aeroport|hotel|bagaj|hartă|tren|autobuz|zbor|rezervare|turist|gară",
@@ -468,16 +464,16 @@ var RO=["salut|la revedere|te rog|mulțumesc|îmi pare rău|scuzați-mă|bun ven
 "a merge|a veni|a mânca|a bea|a dormi|a citi|a scrie|a vorbi|a înțelege|a învăța|a vrea|a ajuta",
 "mare|mic|nou|vechi|bun|rău|rapid|lent|ușor|greu|frumos|curat",
 "azi|mâine|ieri|dimineață|seară|săptămână|lună|an|întotdeauna|niciodată|uneori|acum",
-"frate|frățioare|ce faci|o să|vreau să|trebuie să|nu e|ba nu|da|drace|plicticos|voi toți"].map(function(x){return x.split("|")});
+"mă|frate|ce faci|o să|vreau să|trebuie să|nu-i|ba nu|da|drace|plicticos|voi toți"].map(function(x){return x.split("|")});
 function mkRo(p,a,ro){return a.map(function(c,ci){return{n:c[0],e:c[1],w:c[2].split("|").map(function(s,i){var q=s.split("=");return{en:ro[ci][i],tr:nat==="tr"?q[1]:q[0],k:"r|"+nat+"|"+q[0]}})}})}
-function ttl(){return nat==="tr"?TL.tr[tgt]+" Kelime Çalışması":nat==="en"?TL.en[tgt]+" Vocabulary Trainer":"Vocabular de "+TL.ro[tgt]}
-function wk(){return nat==="tr"?(tgt==="ro"?"Romencesini yaz":"İngilizcesini yaz"):nat==="en"?"Type it in "+TL.en[tgt]:"Scrie în "+TL.ro[tgt]}
+function ttl(){var t=(TN[nat]&&TN[nat][tgt])||"";return nat==="tr"?t+" Kelime Çalışması":nat==="en"?t+" Vocabulary Trainer":nat==="ro"?"Vocabular de "+t:"تدريب المفردات: "+t}
+function wk(){return (TW[nat]&&TW[nat][tgt])||TW[nat].en}
 I.ro={title:"",progress:"Progres general",mix:"Test mixt",back:"Înapoi",t1:"Carduri",t2:"Test",t3:"Scriere",listen:"Ascultă",again:"Mai târziu",know:"Am învățat",qask:"Care este sensul?",next:"Următoarea întrebare",wask:"",wl:"Cuvânt",hint:"Indiciu",check:"Verifică",tap:"Atinge cardul pentru sens",done:"Gata!",donet:"Ai învățat toate cuvintele din această temă. Exersează în fila Test.",lc:" cuvinte învățate",ok:"Corect!",ans:"Răspuns: ",sc:"Corect: ",hintp:"Indiciu: ",fl:"Din cuvintele învățate",fa:"Din toate cuvintele",lk:"Blocat",lm:function(n){return "Termină mai întâi 50% din nivelul "+n+"."},hello:"Salut",profile:"Profil",regt:"Bun venit",regs:"Înscrie-te și începe să înveți.",rn:"Numele tău",rnat:"Limba ta maternă",rtg:"Limba pe care vrei să o înveți",rgo:"Începe",rnote:"Datele tale sunt păstrate doar pe acest dispozitiv.",rerr:"Te rog scrie-ți numele.",soon:"în curând"};
 var CNR={"Selamlaşma":"Salutări","Yiyecek":"Mâncare","İçecek":"Băuturi","İş & Ofis":"Muncă și birou","Aile":"Familie","Vücut":"Corp","Ev":"Casă","Okul":"Școală","Seyahat":"Călătorie","Alışveriş":"Cumpărături","Sağlık":"Sănătate","Doğa & Hava":"Natură și vreme","Hayvanlar":"Animale","Renk & Sayı":"Culori și numere","Duygular":"Sentimente","Fiiller":"Verbe","Sıfatlar":"Adjective","Zaman":"Timp","Günlük Konuşma":"Conversație zilnică"};
 var TL={tr:{en:"İngilizce",ro:"Romence"},en:{tr:"Turkish",ro:"Romanian"},ro:{en:"engleză",tr:"turcă"}};
-function ln(L){return nat==="en"?L.n2:nat==="ro"?L.n3:L.n}
-function ls(L){return nat==="en"?L.s2:nat==="ro"?L.s3:L.s}
-var ROM=["vecin|chirie|proprietar|treabă casnică|comision|coadă|aglomerat|ambuteiaj|naveta|cartier|garanție|mobilă",
+function ln(L){return nat==="en"?L.n2:nat==="ro"?L.n3:nat==="ar"?L.n4:L.n}
+function ls(L){return nat==="en"?L.s2:nat==="ro"?L.s3:nat==="ar"?L.s4:L.s}
+var ROM=["vecin|chirie|proprietar|treabă casnică|comisioane|coadă|aglomerat|ambuteiaj|naveta|cartier|garanție|mobilă",
 "carieră|cerere|CV|abilitate|promovare|volum de muncă|obiectiv|program|a angaja|a demisiona|instruire|experiență",
 "întârziere|plecare|sosire|vamă|a rezerva|itinerariu|vizitarea obiectivelor|cazare|monedă|curs valutar|suvenir|a anula",
 "dispozitiv|software|a descărca|parolă|actualizare|a încărca|baterie|ecran|rețea|site web|aplicație|a se conecta",
@@ -504,20 +500,20 @@ var ROA=["ipoteză|amănunțit|ambiguu|considerabil|fezabil|inevitabil|cuprinză
 "totuși|mai mult decât atât|în timp ce|deși|prin urmare|în plus|în ciuda|în consecință|altfel|prin care|cu condiția ca|spre deosebire de",
 "metaforă|intrigă|protagonist|capodoperă|ironie|satiră|narațiune|simbolism|alegorie|critică|gen|prevestire",
 "a dispărea fără explicații|supărăcios|de senzație|a se da mare|lipicios|atmosferă|a abandona|autentic|entuziasmat|dubios|a străluci|pe ascuns",
-"nenorocit|ticălos|rahat|tâmpit|idiot|dur|a da în bară|a lingăi|al naibii|bineînțeles că da|măi să fie|palavragiu"].map(function(x){return x.split("|")});
-var ROU=["a postula|a coroborea|empiric|paradigmă|discrepanță|a respinge|nuanță|premisă|a extrapola|coerent|riguros|plauzibil",
+"nenorocit|ticălos|rahat|tâmpit|idiot|dur|a da în bară|a lingăi|al naibii|bineînțeles că da|măi să fie|spui fleacuri"].map(function(x){return x.split("|")});
+var ROU=["a postula|a corobora|empiric|paradigmă|discrepanță|a respinge|nuanță|premisă|a extrapola|coerent|riguros|plauzibil",
 "fiduciar|a diversifica|audit de diligență|scalabil|sinergie|capital propriu|a reduce personalul|monopol|profitabil|insolvabil|a impune|cheltuieli generale",
 "părtinire|eroare logică|a trage o concluzie|sceptic|obiectiv|subiectiv|a raționaliza|anomalie|a deduce|implicit|explicit|corelație",
 "omniprezent|efemer|pragmatic|retras|tenace|econom|elocvent|obscur|redundant|îngăduitor|dăunător|auster",
-"a agrava|a ocoli|a fundamenta|a perpetua|a ameliora|a epuiza|a constrânge|a renunța la|a reitera|a precipita|a captiva|a aloca",
+"a agrava|a ocoli|a adeveri|a perpetua|a ameliora|a epuiza|a constrânge|a renunța la|a reitera|a precipita|a captiva|a aloca",
 "retorică|discurs|senzaționalism|a răspândi|credibilitate|polarizare|supraveghere|anonimat|analist|exclusivitate|editorial|exagerare mediatică",
 "responsabilitate|neglijență|a da în judecată|precedent|statut|a inculpa|clemență|răspunzător|portiță legală|a respecta|proces echitabil|mărturie mincinoasă",
 "un rău spre bine|vârful aisbergului|a ocoli subiectul|sabie cu două tăișuri|a citi printre rânduri|pe loc|a munci până noaptea târziu|o picătură în ocean|a face pe avocatul diavolului|a o lua pe scurtătură|elefantul din cameră|a face un efort suplimentar",
 "mort de oboseală|devastat|încântat|a șterpeli|liră sterlină|prieten|dubios|siropos|obraznic|uluit|fără un ban|a obține prin vorbe dulci",
-"a face varză|al dracului|ce naiba|cretin|nesuferit|scârbos|mizerabil|prostii|idiot|cară-te|să te ia naiba|fund"].map(function(x){return x.split("|")});
+"a face varză|al dracului|ce naiba|nemernic|nesuferit|scârbos|lepră|prostii|idiot|cară-te|să te ia naiba|fund"].map(function(x){return x.split("|")});
 var ROX=["inefabil|serendipitate|liminal|sonor|limpede|evanescent|melodios|eteric|donquijotesc|laconic|sublim|senin",
 "ontologie|epistemologie|dialectică|solipsism|determinism|nihilism|empirism|teleologie|existențial|axiomă|dihotomie|pragmatism",
-"a ofusca|a expune pe larg|a reabilita|a disculpa|a evita cu strictețe|a momi|a insufla|a potoli|a împăca|a elibera|a prolifera|a ostraciza",
+"a ofusca|a expune pe larg|a îndreptăți|a disculpa|a evita cu strictețe|a ademeni|a insufla|a potoli|a împăca|a elibera|a prolifera|a ostraciza",
 "lingușitor|recalcitrant|ostentativ|magnanim|insidios|superficial|servil|intransigent|clandestin|greu de înțeles|mofturos|ineluctabil",
 "întrucât|în măsura în care|ipso facto|a priori|versus|în sine|de facto|de bună-credință|status quo|ad-hoc|mutatis mutandis|pro bono",
 "a emite o ipoteză|entropie|catalizator|paradox|simbioză|cuantă|convergență|uzură|sinteză|variabilă|inerție|echilibru",
@@ -525,36 +521,34 @@ var ROX=["inefabil|serendipitate|liminal|sonor|limpede|evanescent|melodios|eteri
 "conotație|denotație|eufemism|hiperbolă|oximoron|joc de cuvinte|expresie idiomatică|jargon|colocvial|a parafraza|ambivalent|subestimare"].map(function(x){return x.split("|")});
 var ROS=[RO,ROM,ROA,ROU,ROX];
 function mkG(p,a,r){return a.map(function(c,ci){return{n:c[0],e:c[1],w:c[2].split("|").map(function(s,i){var q=s.split("="),M={en:q[0],tr:q[1],ro:r[ci][i]},pp=p==="b|"?"":p;var k=(tgt==="en"&&nat==="tr")?p+q[0]:(tgt==="tr"&&nat==="en")?"~"+p+q[1]:tgt==="ro"?"r|"+nat+"|"+pp+q[0]:"n|"+tgt+"|"+pp+q[0];return{en:M[tgt],tr:M[nat],k:k}})}})}
-function rebuild(){LV.forEach(function(L,i){L.c=(nat==="ro"||tgt==="ro"||i===0)?mkG(L.p,L.r,ROS[i]):mk(L.p,L.r);L.all=[];L.c.forEach(function(c){c.w.forEach(function(w){L.all.push(w)})})})}
+function rebuild(){LV.forEach(function(L,i){L.c=buildLv(i);L.all=[];L.c.forEach(function(c){c.w.forEach(function(w){L.all.push(w)})})})}
 function T(k){return I[nat][k]}
-function cn(n){return nat==="en"?(CN[n]||n):nat==="ro"?(CNR[n]||n):n}
-function applyUi(){Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=T(e.getAttribute("data-t"))});$("ttl").textContent=ttl();document.title=ttl();document.querySelector('[data-t="wask"]').textContent=wk();$("wi").setAttribute("aria-label",T("wl"))}
+function cn(n){return nat==="en"?(CN[n]||n):nat==="ro"?(CNR[n]||n):nat==="ar"?(CNA[n]||n):n}
+function applyUi(){Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=T(e.getAttribute("data-t"))});$("ttl").textContent=ttl();document.title=ttl();document.querySelector('[data-t="wask"]').textContent=wk();$("wi").setAttribute("aria-label",T("wl"));document.documentElement.dir=nat==="ar"?"rtl":"ltr";document.documentElement.lang=nat}
 function chips(id,cur,list,fn){var d=$(id);d.innerHTML="";list.forEach(function(L){var b=document.createElement("button");b.className="chip";b.textContent=L[1]+(L[2]?" · "+T("soon"):"");b.setAttribute("aria-pressed",L[0]===cur);if(L[2])b.disabled=true;b.onclick=function(){fn(L[0])};d.appendChild(b)})}
 function renderChips(){
-  chips("cnat",rN,[["tr","Türkçe"],["en","English"],["ro","Română"]],function(v){rN=v;if(rT===rN)rT="";try{localStorage.setItem("ui",v)}catch(e){}nat=rN;tgt=rT||"en";applyUi();renderChips();$("rnote").textContent=cloudOn()?T("rnotec"):T("rnote")});
-  chips("ctg",rT,[["en","English"],["tr","Türkçe"],["ro","Română"]],function(v){rT=v;if(rN===rT)rN="";nat=rN||uiPref();tgt=rT;applyUi();renderChips()});
+  chips("cnat",rN,[["tr","Türkçe"],["en","English"],["ro","Română"],["ar","العربية"]],function(v){rN=v;if(rT===rN)rT="";try{localStorage.setItem("ui",v)}catch(e){}nat=rN;tgt=rT||"en";applyUi();renderChips();$("rnote").textContent=T("rnote")});
+  chips("ctg",rT,[["en","English"],["tr","Türkçe"],["ar","العربية"]],function(v){rT=v;if(rN===rT)rN="";nat=rN||uiPref();tgt=rT;applyUi();renderChips()});
 }
 function showReg(){
   $("home").hidden=true;$("cat").hidden=true;$("pf").hidden=true;$("lock").hidden=true;$("reg").hidden=false;
   if(P){rN=P.nat;rT=P.tgt;$("rn").value=P.name}else{rN="";rT=""}
-  nat=rN||uiPref();tgt=rT||"en";$("lg").hidden=true;$("ex").hidden=true;applyUi();renderChips();$("rnote").textContent=cloudOn()?T("rnotec"):T("rnote");$("rerr").textContent="";$("rwarn").textContent=T("nostore");$("rwarn").hidden=STORE_OK;
+  nat=rN||uiPref();tgt=rT||"en";$("ex").hidden=true;applyUi();renderChips();$("rnote").textContent=T("rnote");$("rerr").textContent="";$("rwarn").textContent=T("nostore");$("rwarn").hidden=STORE_OK;
 }
 $("rgo").onclick=function(){
-  var n=$("rn").value.trim(),em=$("re").value.trim().toLowerCase(),a=$("rp").value,b=$("rp2").value,e=$("rerr");
+  var n=$("rn").value.trim(),a=$("rp").value,b=$("rp2").value,e=$("rerr");
   if(!n){e.textContent=T("rerr");return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){e.textContent=T("ebad");return}
-  if(a.length<6){e.textContent=T("pwmin");return}
+  if(a.length<8){e.textContent=T("pwmin");return}
   if(a!==b){e.textContent=T("pwmatch");return}
   if(!rN||!rT){e.textContent=T("rlang");return}
   e.textContent="";
-  var make=function(){P={name:n,email:em,nat:rN,tgt:rT};return setPw(a)};
-  var go=cloudOn()?authCall("signUp",{email:em,password:a,returnSecureToken:true}).then(setSess).then(make).then(cloudPut):make();
-  go.then(function(){applyProfile()}).catch(function(x){e.textContent=authErr(x)});
+  P={name:n,nat:rN,tgt:rT};
+  setPw(a).then(function(){applyProfile()}).catch(function(){e.textContent="Error"});
 };
 $("rn").onkeydown=$("rp").onkeydown=$("rp2").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("rgo").click()}};
 $("prof").onclick=showProfile;
 function applyProfile(){
-  nat=P.nat;tgt=P.tgt;swap=tgt==="tr";$("reg").hidden=true;$("pf").hidden=true;$("lock").hidden=true;$("lg").hidden=true;$("ex").hidden=true;rebuild();
+  nat=P.nat;tgt=P.tgt;swap=tgt==="tr";$("reg").hidden=true;$("pf").hidden=true;$("lock").hidden=true;$("ex").hidden=true;rebuild();
   if(!P.place||P.place[pk()]===undefined){showExam();return}
   if(lv<0||lv>4||!unlocked(lv)||!LV[lv].all.length)lv=0;
   applyLv();applyUi();$("hi").textContent=T("hello")+", "+P.name;renderHL();home();
@@ -564,7 +558,7 @@ Object.assign(I.en,{mylangs:"My languages",lvl:"Level",cont:"Continue",nostart:"
 Object.assign(I.ro,{mylangs:"Limbile mele",lvl:"Nivel",cont:"Continuă",nostart:"Neînceput",words:"cuvinte"});
 var LN={tr:{en:"İngilizce",tr:"Türkçe",ro:"Romence"},en:{en:"English",tr:"Turkish",ro:"Romanian"},ro:{en:"Engleză",tr:"Turcă",ro:"Română"}};
 var AU={en:"English",tr:"Türkçe",ro:"Română"};
-function savP(){try{localStorage.setItem("prof",JSON.stringify(P))}catch(e){}cloudSoon()}
+function savP(){try{localStorage.setItem("prof",JSON.stringify(P))}catch(e){}}
 function stats(t){
   var st=tgt,sw=swap;tgt=t;swap=t==="tr";rebuild();
   var hi=0,n=0,tot=0,cnt=0;
@@ -572,18 +566,18 @@ function stats(t){
   var r={hi:hi,n:n,tot:tot,cnt:cnt,lvn:ln(LV[hi]),code:LV[hi].s.split(":")[0]};
   tgt=st;swap=sw;rebuild();return r;
 }
-function renderHL(){chips("hlang",tgt,["en","tr","ro"].filter(function(t){return t!==nat}).map(function(t){return[t,AU[t]]}),function(v){P.tgt=v;savP();applyProfile()})}
+function renderHL(){chips("hlang",tgt,["en","tr","ar"].filter(function(t){return t!==nat}).map(function(t){return[t,AU[t]]}),function(v){P.tgt=v;savP();applyProfile()})}
 function showProfile(){
   $("home").hidden=true;$("cat").hidden=true;$("reg").hidden=true;$("pf").hidden=false;
-  $("pn").value=P.name;$("pem").textContent=P.email||"";$("plo").hidden=!(cloudOn()&&SESS);$("pv").textContent=T("nextv")+new Date((P.last||Date.now())+WEEK).toLocaleDateString(nat==="tr"?"tr-TR":nat==="ro"?"ro-RO":"en-US");renderProfile();
+  $("pn").value=P.name;$("pv").textContent=T("nextv")+new Date((P.last||Date.now())+WEEK).toLocaleDateString(nat==="tr"?"tr-TR":nat==="ro"?"ro-RO":nat==="ar"?"ar-EG":"en-US");renderProfile();
 }
 function renderProfile(){
-  chips("pnat",P.nat,[["tr","Türkçe"],["en","English"],["ro","Română"]],function(v){
+  chips("pnat",P.nat,[["tr","Türkçe"],["en","English"],["ro","Română"],["ar","العربية"]],function(v){
     P.nat=v;if(P.tgt===v)P.tgt=v==="en"?"tr":"en";savP();
     nat=P.nat;tgt=P.tgt;swap=tgt==="tr";rebuild();applyLv();applyUi();renderProfile();
   });
   var box=$("plist");box.innerHTML="";
-  ["en","tr","ro"].filter(function(t){return t!==P.nat}).forEach(function(t){
+  ["en","tr","ar"].filter(function(t){return t!==P.nat}).forEach(function(t){
     var r=stats(t),d=document.createElement("div");d.className="pcard"+(t===P.tgt?" on":"");
     var lt=r.n?T("lvl")+" "+(r.hi+1)+" / "+r.cnt+" · "+r.lvn+" ("+r.code+")":T("nostart");
     d.innerHTML='<div><b>'+LN[P.nat][t]+'</b><br><small>'+lt+'</small><div class="mini"><i style="width:'+Math.round(r.n/r.tot*100)+'%"></i></div><small>'+r.n+' / '+r.tot+' '+T("words")+'</small></div>';
@@ -593,7 +587,7 @@ function renderProfile(){
     if(r.n>0){var x=document.createElement("button");x.className="btn sm";x.textContent=T("endl");
       x.onclick=function(){askPw(T("endt"),T("endm")(LN[P.nat][t]),function(){
         resetLang(t);
-        if(P.tgt===t){P.tgt=["en","tr","ro"].filter(function(y){return y!==P.nat&&y!==t})[0];savP();tgt=P.tgt;swap=tgt==="tr";rebuild()}
+        if(P.tgt===t){P.tgt=["en","tr","ar"].filter(function(y){return y!==P.nat&&y!==t})[0];savP();tgt=P.tgt;swap=tgt==="tr";rebuild()}
         lv=0;renderProfile();
       },true)};wr.appendChild(x)}
     d.appendChild(wr);box.appendChild(d);
@@ -641,8 +635,8 @@ function resetLang(t){
   save();tgt=st;swap=sw;rebuild();
 }
 function wipe(){
-  ["prof","learned3","lvl","sess"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
-  learned={};P=null;SESS=null;nat="tr";tgt="en";lv=0;$("md").hidden=true;showReg();
+  ["prof","learned3","lvl"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  learned={};P=null;nat="tr";tgt="en";lv=0;$("md").hidden=true;showReg();
 }
 function showLock(m){
   lmode=m;nat=P.nat;tgt=P.tgt;
@@ -655,7 +649,7 @@ function showLock(m){
 $("lgo").onclick=function(){
   var v=$("lp").value,e=$("lerr");
   if(lmode==="create"){
-    if(v.length<6){e.textContent=T("pwmin");return}
+    if(v.length<8){e.textContent=T("pwmin");return}
     if(v!==$("lp2").value){e.textContent=T("pwmatch");return}
     setPw(v).then(function(){applyProfile()}).catch(function(){e.textContent="Error"});
   }else verifyPw(v,e,function(){P.last=Date.now();savP();applyProfile()});
@@ -664,6 +658,7 @@ $("lp").onkeydown=$("lp2").onkeydown=function(e){if(e.key==="Enter"){e.preventDe
 $("lforgot").onclick=function(){askPw(T("forgot"),T("forgotq"),wipe,false)};
 function gate(){
   if(!(P&&P.name&&P.nat&&P.tgt)){showReg();return}
+  if(P.tgt==="ro"){P.tgt=P.nat==="en"?"tr":"en";savP()}
   nat=P.nat;tgt=P.tgt;
   if(!P.hash)showLock("create");
   else if(Date.now()-(P.last||0)>WEEK)showLock("verify");
@@ -723,15 +718,14 @@ $("gm").onclick=function(){
   pool=l.length>=6?l:ALL;ci=-1;
   $("home").hidden=true;$("cat").hidden=false;
   $("ctitle").textContent=T("game");$("ccount").textContent=l.length>=6?T("fl"):T("fa");
-  ["t1","t2","t3","t4"].forEach(function(i){$(i).hidden=true});tab(4);
+  $("tabs").hidden=true;["t1","t2","t3","t4"].forEach(function(i){$(i).hidden=true});tab(4);
 };
 Object.assign(I.tr,{t4:"Oyun",game:"Oyun",grules:"60 saniyede kelimeleri anlamlarıyla eşleştir. Doğru +10, yanlış −5. Yanlış yaptıkların tekrar karşına çıkar.",gtime:"Süre",gsc:"Puan",gend:"Süre doldu!",gbest:"En iyi",gagain:"Tekrar oyna",gmiss:"Tekrar etmen gerekenler:",qdonet:"Tüm kelimeleri doğru bildin. Baştan başlamak için aşağıya dokun.",restart:"Baştan başla",left:"Kalan"});
 Object.assign(I.en,{t4:"Game",game:"Game",grules:"Match each word with its meaning in 60 seconds. Right +10, wrong −5. Your mistakes come back.",gtime:"Time",gsc:"Score",gend:"Time is up!",gbest:"Best",gagain:"Play again",gmiss:"Review these:",qdonet:"You got every word right. Tap below to start over.",restart:"Start over",left:"Left"});
 Object.assign(I.ro,{t4:"Joc",game:"Joc",grules:"Potrivește fiecare cuvânt cu sensul lui în 60 de secunde. Corect +10, greșit −5. Greșelile revin.",gtime:"Timp",gsc:"Scor",gend:"Timpul a expirat!",gbest:"Cel mai bun",gagain:"Joacă din nou",gmiss:"Repetă acestea:",qdonet:"Ai răspuns corect la toate cuvintele. Atinge mai jos pentru a reîncepe.",restart:"Reîncepe",left:"Rămase"});
 var KB={
   en:{rows:["q w e r t y u i o p","a s d f g h j k l","z x c v b n m"]},
-  tr:{rows:["q w e r t y u ı o p ğ ü","a s d f g h j k l ş i","z x c v b n m ö ç"]},
-  ro:{rows:["q w e r t y u i o p","a s d f g h j k l","z x c v b n m","ă â î ș ț"]}
+  tr:{rows:["q w e r t y u ı o p ğ ü","a s d f g h j k l ş i","z x c v b n m ö ç"]}
 }; /* Yeni dil eklemek için buraya bir satır ekle, örn. ar:{dir:"rtl",rows:["...","..."]} */
 var KX=["'","-","?"],kbLang="",kbSys=false;
 Object.assign(I.tr,{kdel:"Sil",kspace:"Boşluk",kbsys:"Cihaz klavyesini kullan",kbapp:"Uygulama klavyesini kullan"});
@@ -743,7 +737,7 @@ function kbDel(){var a=kbSel(),i=a[0],s=a[1];if(i.disabled)return;if(s===a[2]){i
 function kbKey(lbl,cls,fn,aria){var b=document.createElement("button");b.type="button";b.className="kk"+(cls?" "+cls:"");b.textContent=lbl;if(aria)b.setAttribute("aria-label",aria);b.onpointerdown=function(e){e.preventDefault()};b.onclick=fn;return b}
 function buildKb(){
   var L=KB[tgt]||KB.en;
-  $("wi").dir=L.dir||"ltr";
+  $("wi").dir=L.dir||"ltr";$("kb").dir=L.dir||"ltr";
   if(kbLang!==tgt+"|"+nat){
     kbLang=tgt+"|"+nat;var box=$("kb");box.innerHTML="";
     L.rows.forEach(function(r){var d=document.createElement("div");d.className="kr";r.split(" ").forEach(function(c){d.appendChild(kbKey(c,"",function(){kbType(c)}))});box.appendChild(d)});
@@ -770,7 +764,7 @@ function showPend(){
     $("lvupb").onclick=function(){lv=p.to;try{localStorage.setItem("lvl",lv)}catch(e){}applyLv();b.hidden=true;home()}}
   b.hidden=false;
 }
-var stg=1;
+var stg=1,cardsOld=false;
 function goNext(from){
   setTimeout(function(){
     if(stg!==from||$("cat").hidden||ci<0)return;
@@ -781,82 +775,22 @@ function goNext(from){
 Object.assign(I.tr,{i1t:"Öğrenme bölümüne hoş geldin!",i1:"Karta dokunarak kelimenin anlamını gör, “Dinle” ile okunuşunu duy. Kelimeyi bildiysen “Öğrendim”, emin değilsen “Sonra” de. Hepsini bitirince Test bölümüne otomatik geçersin.",i2t:"Test bölümüne hoş geldin!",i2:"Yukarıdaki kelimenin eşini aşağıdaki seçenekler arasından bulup doğru olanı işaretle. Doğru bildiğin kelime bir daha gelmez, yanlışların tekrar karşına çıkar. Bitirince Yazma bölümüne geçersin.",i3t:"Yazma bölümüne hoş geldin!",i3:"Yukarıda anlamı verilen kelimeyi öğrendiğin dilde yaz. Takılırsan “İpucu”na bas. Doğru bildiğin kelime bir daha gelmez. Bitirince Oyun bölümüne geçersin.",donet:"Bu konudaki tüm kelimeleri öğrendin. Test bölümüne geçiliyor…",qdonet:"Tüm kelimeleri doğru bildin. Yazma bölümüne geçiliyor…",wdonet:"Tüm kelimeleri doğru yazdın. Oyun bölümüne geçiliyor…",grules:"Oyun bölümüne hoş geldin! 60 saniyede kelimeleri anlamlarıyla eşleştir. Doğru +10, yanlış −5 puan. Yanlışların sonraki turlarda geri gelir."});
 Object.assign(I.en,{i1t:"Welcome to the Learning section!",i1:"Tap the card to see the meaning and use “Listen” to hear it. Tap “Got it” if you know the word or “Later” if you are not sure. When you finish, you move on to the Quiz automatically.",i2t:"Welcome to the Quiz section!",i2:"Find the match for the word above among the options below and tap the correct one. Words you get right do not come back; mistakes return. When you finish, you move on to Typing.",i3t:"Welcome to the Typing section!",i3:"Type the word that matches the meaning shown above. Tap “Hint” if you are stuck. Words you get right do not come back. When you finish, you move on to the Game.",donet:"You have learned every word in this topic. Moving on to the Quiz…",qdonet:"You got every word right. Moving on to Typing…",wdonet:"You typed every word correctly. Moving on to the Game…",grules:"Welcome to the Game section! Match each word with its meaning in 60 seconds. Right +10, wrong −5. Your mistakes come back in later rounds."});
 Object.assign(I.ro,{i1t:"Bun venit la secțiunea de învățare!",i1:"Atinge cardul pentru a vedea sensul și folosește „Ascultă” pentru pronunție. Apasă „Am învățat” dacă știi cuvântul sau „Mai târziu” dacă nu ești sigur. Când termini, treci automat la Test.",i2t:"Bun venit la secțiunea Test!",i2:"Găsește perechea cuvântului de mai sus între opțiunile de mai jos și apasă răspunsul corect. Cuvintele știute nu mai revin, greșelile revin. Când termini, treci la Scriere.",i3t:"Bun venit la secțiunea Scriere!",i3:"Scrie cuvântul care corespunde sensului de mai sus. Apasă „Indiciu” dacă te blochezi. Cuvintele știute nu mai revin. Când termini, treci la Joc.",donet:"Ai învățat toate cuvintele din această temă. Trecem la Test…",qdonet:"Ai răspuns corect la toate cuvintele. Trecem la Scriere…",wdonet:"Ai scris corect toate cuvintele. Trecem la Joc…",grules:"Bun venit la secțiunea Joc! Potrivește fiecare cuvânt cu sensul lui în 60 de secunde. Corect +10, greșit −5. Greșelile revin în rundele următoare."});
-var CLOUD=window.CLOUD_CFG||{apiKey:"",projectId:""},SESS=null;
-try{SESS=JSON.parse(localStorage.getItem("sess")||"null")}catch(e){}
-function cloudOn(){return !!(CLOUD.apiKey&&CLOUD.projectId)}
 function uiPref(){try{return localStorage.getItem("ui")||"en"}catch(e){return "en"}}
-function saveSess(){try{localStorage.setItem("sess",JSON.stringify(SESS))}catch(e){}}
-function jpost(url,body,form){return fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||"ERR");return j})})}
-function authCall(kind,body){return jpost("https://identitytoolkit.googleapis.com/v1/accounts:"+kind+"?key="+CLOUD.apiKey,body)}
-function setSess(j){SESS={uid:j.localId,idToken:j.idToken,refresh:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000,email:j.email};saveSess()}
-function tokenOk(){
-  if(!SESS)return Promise.reject(new Error("NOSESS"));
-  if(Date.now()<SESS.exp-60000)return Promise.resolve(SESS.idToken);
-  return jpost("https://securetoken.googleapis.com/v1/token?key="+CLOUD.apiKey,"grant_type=refresh_token&refresh_token="+encodeURIComponent(SESS.refresh),true).then(function(j){SESS.idToken=j.id_token;SESS.refresh=j.refresh_token;SESS.exp=Date.now()+(+j.expires_in||3600)*1000;saveSess();return SESS.idToken});
-}
-function docUrl(){return "https://firestore.googleapis.com/v1/projects/"+CLOUD.projectId+"/databases/(default)/documents/users/"+SESS.uid}
-function cloudGet(){return tokenOk().then(function(t){return fetch(docUrl(),{headers:{Authorization:"Bearer "+t}})}).then(function(r){if(r.status===404)return null;return r.json().then(function(j){if(!r.ok)throw new Error("GET");var d=j.fields&&j.fields.d&&j.fields.d.stringValue;return d?JSON.parse(d):null})})}
-function cloudPut(){return tokenOk().then(function(t){return fetch(docUrl()+"?updateMask.fieldPaths=d",{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify({P:P,L:learned})}}})})}).then(function(r){if(!r.ok)throw new Error("PUT")})}
-var syncT=null;
-function cloudSoon(){if(!cloudOn()||!SESS||!P)return;clearTimeout(syncT);syncT=setTimeout(function(){cloudPut().catch(function(){})},1200)}
-function authErr(x){
-  var m=(x&&x.message)||"";
-  if(m==="EMAIL_EXISTS")return T("eexists");
-  if(/INVALID_LOGIN|EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_EMAIL|MISSING/.test(m))return T("ecred");
-  if(/WEAK_PASSWORD/.test(m))return T("pwmin");
-  if(/TOO_MANY/.test(m))return T("pwwait");
-  if(/fetch|Network|Load failed/i.test(m))return T("eneterr");
-  return m||"Error";
-}
-Object.assign(I.tr,{em:"E-posta",ebad:"Geçerli bir e-posta yaz.",eexists:"Bu e-posta zaten kayıtlı. Giriş yapmayı dene.",ecred:"E-posta veya şifre yanlış.",eneterr:"Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.",resetsent:"Şifre sıfırlama e-postası gönderildi. Gelen kutunu kontrol et.",rlang:"Lütfen ana dilini ve öğrenmek istediğin dili seç.",lgt:"Giriş yap",noacc:"Hesabın yok mu? Kayıt ol",haveacc:"Zaten hesabın var mı? Giriş yap",rnotec:"Hesabın e-postanla bulutta saklanır; her cihazdan aynı hesaba girersin.",logout:"Çıkış yap",ext:"Seviye belirleme sınavı",exi:"Sana uygun başlangıç seviyesini bulmak için kısa bir sınav. Bilmediğin soruda tahmin etme, “Bilmiyorum”u seç.",exdk:"Bilmiyorum",exres:"Başlangıç seviyen:",exgo:"Bu seviyeden başla",exskip:"Atla, en baştan başla",exretake:"Seviye sınavını tekrar çöz",exp:"Soru"});
-Object.assign(I.en,{em:"Email",ebad:"Enter a valid email.",eexists:"This email is already registered. Try logging in.",ecred:"Wrong email or password.",eneterr:"Could not reach the server. Check your internet connection.",resetsent:"Password reset email sent. Check your inbox.",rlang:"Please choose your native language and the language you want to learn.",lgt:"Log in",noacc:"No account yet? Sign up",haveacc:"Already have an account? Log in",rnotec:"Your account is stored in the cloud under your email, so you get the same account on every device.",logout:"Log out",ext:"Placement test",exi:"A short test to find the right starting level for you. If you do not know an answer, choose “I don't know” instead of guessing.",exdk:"I don't know",exres:"Your starting level:",exgo:"Start at this level",exskip:"Skip, start from the beginning",exretake:"Retake placement test",exp:"Question"});
-Object.assign(I.ro,{em:"E-mail",ebad:"Introdu un e-mail valid.",eexists:"Acest e-mail este deja înregistrat. Încearcă să te autentifici.",ecred:"E-mail sau parolă greșită.",eneterr:"Nu s-a putut contacta serverul. Verifică conexiunea la internet.",resetsent:"E-mailul de resetare a parolei a fost trimis. Verifică inboxul.",rlang:"Alege limba maternă și limba pe care vrei s-o înveți.",lgt:"Autentificare",noacc:"Nu ai cont? Înscrie-te",haveacc:"Ai deja cont? Autentifică-te",rnotec:"Contul tău este păstrat în cloud, pe baza e-mailului, deci ai același cont pe orice dispozitiv.",logout:"Deconectare",ext:"Test de plasare",exi:"Un test scurt pentru a găsi nivelul de start potrivit. Dacă nu știi răspunsul, alege „Nu știu” în loc să ghicești.",exdk:"Nu știu",exres:"Nivelul tău de start:",exgo:"Începe de la acest nivel",exskip:"Sari peste, începe de la început",exretake:"Reia testul de plasare",exp:"Întrebarea"});
+Object.assign(I.tr,{rlang:"Lütfen ana dilini ve öğrenmek istediğin dili seç.",ext:"Seviye belirleme sınavı",exi:"Sana uygun başlangıç seviyesini bulmak için kısa bir sınav. Bilmediğin soruda tahmin etme, “Bilmiyorum”u seç.",exdk:"Bilmiyorum",exres:"Başlangıç seviyen:",exgo:"Bu seviyeden başla",exskip:"Atla, en baştan başla",exretake:"Seviye sınavını tekrar çöz",exp:"Soru"});
+Object.assign(I.en,{rlang:"Please choose your native language and the language you want to learn.",ext:"Placement test",exi:"A short test to find the right starting level for you. If you do not know an answer, choose “I don't know” instead of guessing.",exdk:"I don't know",exres:"Your starting level:",exgo:"Start at this level",exskip:"Skip, start from the beginning",exretake:"Retake placement test",exp:"Question"});
+Object.assign(I.ro,{rlang:"Alege limba maternă și limba pe care vrei s-o înveți.",ext:"Test de plasare",exi:"Un test scurt pentru a găsi nivelul de start potrivit. Dacă nu știi răspunsul, alege „Nu știu” în loc să ghicești.",exdk:"Nu știu",exres:"Nivelul tău de start:",exgo:"Începe de la acest nivel",exskip:"Sari peste, începe de la început",exretake:"Reia testul de plasare",exp:"Întrebarea"});
 Object.assign(CNR,{"Günlük Yaşam":"Viața de zi cu zi","İş & Kariyer":"Muncă și carieră","Seyahat & Ulaşım":"Călătorii și transport","Teknoloji":"Tehnologie","Sağlık & Spor":"Sănătate și sport","İlişkiler":"Relații","Eğitim":"Educație","Yemek & Restoran":"Mâncare și restaurant","Toplum & Haberler":"Societate și știri","Phrasal Verbs":"Verbe frazale","Günlük Argo":"Argou de zi cu zi","Sert Argo":"Argou dur","Akademik":"Academic","İş Dünyası":"Afaceri","Hukuk & Siyaset":"Drept și politică","Bilim & Teknoloji":"Știință și tehnologie","Sağlık & Psikoloji":"Sănătate și psihologie","Karakter":"Caracter","İleri Fiiller":"Verbe avansate","Deyimler":"Expresii","Ekonomi & Finans":"Economie și finanțe","Toplum & Medya":"Societate și media","Doğa & Çevre":"Natură și mediu","Bağlaçlar":"Conectori","Sanat & Edebiyat":"Artă și literatură","Argo & Konuşma Dili":"Argou și limbaj vorbit","Ağır Argo (+18)":"Argou vulgar (+18)","Akademik Söylem":"Discurs academic","Üst Düzey İş":"Afaceri de nivel înalt","Eleştirel Düşünme":"Gândire critică","Güçlü Sıfatlar":"Adjective puternice","Gelişmiş Fiiller":"Verbe elevate","Medya & Analiz":"Media și analiză","Hukuk & Etik":"Drept și etică","Deyimsel İfadeler":"Expresii idiomatice","İngiliz Argosu":"Argou britanic","Küfür & Argo (+18)":"Injurii și argou (+18)","Edebi Dil":"Limbaj literar","Felsefe":"Filozofie","Ağdalı Fiiller":"Verbe alambicate","Zorlu Sıfatlar":"Adjective dificile","Latince & Kalıplar":"Latină și expresii fixe","Bilim İnsanı":"Cuvintele omului de știință","Siyaset & Güç":"Politică și putere","Anlam İncelikleri":"Nuanțe de sens","Günlük Konuşma":"Conversație zilnică"});
-// ----- login
-function showLogin(){
-  ["home","cat","reg","pf","lock","ex"].forEach(function(i){$(i).hidden=true});$("lg").hidden=false;
-  nat=(P&&P.nat)||rN||uiPref();$("lgerr").textContent="";applyUi();
-}
-$("gologin").onclick=showLogin;
-$("gosignup").onclick=function(){P=null;showReg()};
-$("lggo").onclick=function(){
-  var em=$("le").value.trim().toLowerCase(),pw=$("lpw").value,e=$("lgerr");
-  if(!em||!pw){e.textContent=T("ecred");return}
-  e.textContent="";
-  if(cloudOn()){
-    authCall("signInWithPassword",{email:em,password:pw,returnSecureToken:true}).then(setSess).then(cloudGet).then(function(d){
-      if(d&&d.P){P=d.P;learned=d.L||{}}else{P={name:em.split("@")[0],email:em,nat:uiPref(),tgt:uiPref()==="en"?"tr":"en"};learned={}}
-      P.email=em;nat=P.nat;tgt=P.tgt;lv=plc();try{localStorage.setItem("lvl",lv)}catch(x){}save();return setPw(pw);
-    }).then(cloudPut).then(function(){applyProfile()}).catch(function(x){e.textContent=authErr(x)});
-  }else{
-    var lp=null;try{lp=JSON.parse(localStorage.getItem("prof")||"null")}catch(x){}
-    if(lp&&lp.email===em&&lp.salt){P=lp;checkPw(pw).then(function(ok){if(ok){P.last=Date.now();savP();applyProfile()}else e.textContent=T("ecred")})}
-    else e.textContent=T("ecred");
-  }
-};
-$("lpw").onkeydown=$("le").onkeydown=function(ev){if(ev.key==="Enter"){ev.preventDefault();$("lggo").click()}};
-$("lgforgot").onclick=function(){
-  var em=$("le").value.trim().toLowerCase(),e=$("lgerr");
-  if(cloudOn()){
-    if(!em){e.textContent=T("ebad");return}
-    authCall("sendOobCode",{requestType:"PASSWORD_RESET",email:em}).then(function(){e.textContent=T("resetsent")}).catch(function(x){e.textContent=authErr(x)});
-  }else askPw(T("forgot"),T("forgotq"),wipe,false);
-};
-$("plo").onclick=function(){
-  var done=function(){["prof","learned3","lvl","sess"].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});learned={};P=null;SESS=null;lv=0;showLogin()};
-  (cloudOn()&&SESS?cloudPut():Promise.resolve()).catch(function(){}).then(done);
-};
 // ----- placement exam
-var EX={L:0,q:0,ok:0,used:[],res:0};
+var EX={L:0,q:0,ok:0,used:[],res:0,best:-1};
 function pk(){return tgt+"|"+nat}
 function plc(){return P&&P.place&&P.place[pk()]!==undefined?P.place[pk()]:0}
 function showExam(){
-  ["home","cat","reg","pf","lock","lg"].forEach(function(i){$(i).hidden=true});
+  ["home","cat","reg","pf","lock"].forEach(function(i){$(i).hidden=true});
   $("ex").hidden=false;$("exr").hidden=true;$("exq").hidden=false;$("exskip").hidden=false;
-  EX={L:0,q:0,ok:0,used:[],res:0};applyUi();exAsk();
+  EX={L:0,q:0,ok:0,used:[],res:0,best:-1};applyUi();exAsk();
 }
 function exAsk(){
-  if(EX.q>=4){if(EX.ok>=3&&EX.L<4){EX.L++;EX.q=0;EX.ok=0;EX.used=[]}else return exEnd()}
+  if(EX.q>=4){if(EX.ok>=3)EX.best=EX.L;if(EX.ok>=3&&EX.L<4){EX.L++;EX.q=0;EX.ok=0;EX.used=[]}else return exEnd()}
   var L=LV[EX.L],w;
   do{w=L.all[Math.floor(Math.random()*L.all.length)]}while(EX.used.indexOf(w)>=0&&EX.used.length<L.all.length);
   EX.used.push(w);
@@ -871,8 +805,8 @@ function exAsk(){
   });
 }
 function exEnd(){
-  EX.res=EX.L;$("exq").hidden=true;$("exskip").hidden=true;$("exr").hidden=false;
-  $("exlv").textContent=ln(LV[EX.L])+" ("+LV[EX.L].s.split(":")[0]+")";
+  EX.res=Math.max(0,EX.best);$("exq").hidden=true;$("exskip").hidden=true;$("exr").hidden=false;
+  $("exlv").textContent=ln(LV[EX.res])+" ("+LV[EX.res].s.split(":")[0]+")";
 }
 function setPlace(L){
   P.place=P.place||{};P.place[pk()]=L;savP();lv=L;try{localStorage.setItem("lvl",L)}catch(e){}
@@ -881,6 +815,104 @@ function setPlace(L){
 $("exgo").onclick=function(){setPlace(EX.res)};
 $("exskip").onclick=function(){setPlace(0)};
 $("pxr").onclick=showExam;
+Object.assign(I.tr,{rn:"Kullanıcı adı",pwmin:"Şifre en az 8 karakter olmalı.",rerr:"Lütfen kullanıcı adını yaz."});
+Object.assign(I.en,{rn:"Username",pwmin:"The password must be at least 8 characters.",rerr:"Please enter a username."});
+Object.assign(I.ro,{rn:"Nume de utilizator",pwmin:"Parola trebuie să aibă cel puțin 8 caractere.",rerr:"Scrie numele de utilizator."});
+Object.assign(I.tr,{donea:"Bu konunun tüm kelimelerini zaten öğrendin. Test için yukarıdaki Test sekmesine dokun."});
+Object.assign(I.en,{donea:"You have already learned every word in this topic. Tap the Quiz tab above to continue."});
+Object.assign(I.ro,{donea:"Ai învățat deja toate cuvintele din acest subiect. Atinge fila Test de mai sus pentru a continua."});
+// ===== Multi-language engine: native tr/en/ro/ar, targets en/tr/ar =====
+var SRC=[BEG,MID,ADV,UZM,USTA];
+var AR_B=[
+"مرحبا|مع السلامة|من فضلك|شكرا|آسف|عذرا|أهلا وسهلا|نعم|لا|صباح الخير|تصبح على خير|كيف حالك",
+"خبز|جبن|بيضة|لحم|دجاج|سمك|أرز|شوربة|سلطة|تفاحة|بطاطس|سكر",
+"ماء|شاي|قهوة|حليب|عصير|بيرة|نبيذ|ليمونادة|كولا|جليد / مكعبات الثلج|كأس|زجاجة",
+"وظيفة|مكتب|رئيس|زميل عمل|اجتماع|راتب|مدير|موظف|شركة|بريد إلكتروني|موعد نهائي|مقابلة",
+"أم|أب|أخت|أخ|ابن|ابنة|جدة|جد|عم / خال|عمة / خالة|ابن عم|والدان",
+"رأس|عين|أذن|أنف|فم|يد|ذراع|رجل / ساق|قدم|ظهر|قلب|شعر",
+"باب|نافذة|مطبخ|غرفة النوم|حمام|طاولة|كرسي|سرير|مفتاح|سطح|أرضية|حديقة",
+"معلم / مدرس|طالب|درس|واجب منزلي|امتحان|قلم|دفتر|مقعد دراسي|مكتبة|سؤال|إجابة|درجة / علامة",
+"تذكرة|جواز سفر|مطار|فندق|أمتعة|خريطة|قطار|حافلة|رحلة جوية / رحلة|حجز|سائح|محطة",
+"متجر|سعر|رخيص|غالي|مال / نقود|نقد|خصم|إيصال|مقاس|اشترى / يشتري|باع / يبيع|حقيبة",
+"طبيب|مستشفى|دواء|ألم|حمى|سعال|صداع|صيدلية|ممرضة|صحي|مريض|موعد",
+"شمس|مطر|ثلج|ريح|سحابة|بحر|جبل|نهر|شجرة|زهرة|طقس|عاصفة",
+"كلب|قطة|طائر|حصان|بقرة|خروف|أرنب|أسد|دب|فأر|بطة|فراشة",
+"أحمر|أزرق|أخضر|أصفر|أسود|أبيض|واحد|اثنان|ثلاثة|عشرة|مائة|ألف",
+"سعيد|حزين|غاضب|متعب|خائف|متحمس|ملول|مندهش|فخور|وحيد|متوتر|هادئ",
+"ذهب / يذهب|جاء / يجيء|أكل / يأكل|شرب / يشرب|نام / ينام|قرأ / يقرأ|كتب / يكتب|تكلم / يتكلم|فهم / يفهم|تعلم / يتعلم|أراد / يريد|ساعد / يساعد",
+"كبير|صغير|جديد|قديم|جيد|سيئ|سريع|بطيء|سهل|صعب|جميل|نظيف",
+"اليوم|غدا|أمس|صباح|مساء|أسبوع|شهر|سنة / عام|دائما|أبدا|أحيانا|الآن",
+"يا صاحبي|يا أخي|شو الأخبار|سوف / رح|بدي / عايز|لازم|مش / مو|لأ / لا|أيوه / إي|يا ساتر|ممل / سخيف|يا جماعة"
+];
+var AR_M=[
+"جار|إيجار|مالك العقار|أعمال منزلية|مشوار|طابور|مزدحم|ازدحام مروري|التنقل إلى العمل|حي|وديعة|أثاث",
+"مسار مهني|طلب|سيرة ذاتية|مهارة|ترقية|عبء العمل|هدف|جدول|وظّف / يوظّف|استقال / يستقيل|تدريب|خبرة",
+"تأخير|مغادرة|وصول|جمارك|حجز / يحجز|برنامج الرحلة|زيارة المعالم السياحية|إقامة|عملة|سعر الصرف|تذكار|ألغى / يلغي",
+"جهاز|برمجيات|حمّل / يحمّل|كلمة المرور|تحديث|رفع / يرفع|بطارية|شاشة|شبكة|موقع إلكتروني|تطبيق|سجّل الدخول",
+"تمرين|حمية / نظام غذائي|إصابة|شفاء / تعافي|عضلة|تمدّد|تغذية|توتر|عادة|علاج|حساسية|قدرة التحمل",
+"علاقة|جدال|اعتذر / يعتذر|ثقة|غيور|خائب الأمل|محرج|ممتن|عانق / يعانق|منزعج|داعم|أساء الفهم",
+"شهادة|منحة دراسية|بحث|مقال|محاضرة|راجع / يراجع|تخرّج / يتخرج|مادة|واجب|معرفة|حفظ / يحفظ|حضر / يحضر",
+"وصفة|مكوّن|مقبّلات|حلوى|حساب / فاتورة|بقشيش|حار|نيء|غلى / يغلي|قلى / يقلي|نباتي|حصة",
+"مناخ|إعادة التدوير|طاقة|نفايات|كارثة|حكومة|انتخابات|قانون|جريمة|احتجاج|سكان|اقتصاد",
+"استيقظ / يستيقظ|يتطلع إلى|اكتشف / يكتشف|يتدارك / يلحق|يتسكع / يقضي الوقت|يمارس الرياضة|يعتني / يهتم|يلتقط / يستلم|يظهر / يحضر|ينتعش / يبتهج|يملأ|يرمي",
+"سكران طينة|سكران زيادة|منتشي|خمار|تقيأ / يتقيأ|مفلس|نام فجأة / ينام|بخيل|واش|شخص مريب|موقف مزعج|مغفل",
+"اللعنة|زبالة|مقرف|مقهور|وغد|فاشل|اخرس|اغرب عن وجهي|روح إلى الجحيم|هراء|اخرج من وجهي|ما هذا بحق الجحيم"
+];
+var AR_A=[
+"فرضية|دقيق|غامض|جوهري|قابل للتنفيذ|حتمي|شامل|معضلة|عاقبة|افتراض|معيار|متحفظ",
+"فاوض|صاحب مصلحة|إيرادات|نفوذ|اندماج|التزام|دوران العمالة|استعان بمصادر خارجية|معيار مرجعي|حافز|إفلاس|توريد",
+"تشريع|حكم|مدعي|مدعى عليه|سيادة|دبلوماسية|عدّل|اختصاص قضائي|شهادة|صادق على|بيروقراطية|ورقة الاقتراع",
+"خوارزمية|ابتكار|مستدام|متجدد|اختراق|نموذج أولي|اصطناعي|انبعاث|ثغرة / هشاشة|تشفير|أتمتة|متقادم",
+"مزمن|عرض|تشخيص|وصفة طبية|مرونة|قلق|علاج نفسي|مناعي|جرعة|تأهيل|رفاه|احتراق نفسي",
+"مدقق|طموح|متعجرف|متواضع|عنيد|عطوف|ساذج|مستاء|نشوان|لا مبالي|ساخر|صريح",
+"خفّف|قوّض|دافع|أراح|دقّق|عرقل|امتثل|فصّل|تدهور|أيّد|سوّف|نفّذ",
+"كسر الجليد|سهل جدا|لست على ما يرام|أفشى السر|أصاب كبد الحقيقة|نادرا جدا|ثمن باهظ|عضّ على الجرح|كشف المستور|كفى لليوم|متردد|الكرة في ملعبك",
+"استسلم|أجّل|صادف|أنجز|توصّل إلى|نفد من|تفاهم مع|بحث في|رفض|طرح|تولّى|أسّس",
+"تضخم|استثمار|أصل|سعر الفائدة|ركود|ميزانية|دين|ضريبة|سهم|عجز|دعم حكومي|متقلب",
+"رقابة|دعاية|عدم المساواة|تحيّز|هجرة|النشاط الاجتماعي|عنوان رئيسي|معلومات مضللة|تنوّع|صورة نمطية|جدل|مهمّش",
+"نظام بيئي|جفاف|التنوع البيولوجي|إزالة الغابات|موئل|انقراض|تآكل|تلوث|نهر جليدي|حريق غابات|حماية|مجاعة",
+"ومع ذلك|علاوة على ذلك|بينما|وإن كان|لذلك|زيادة على ذلك|بالرغم من|نتيجة لذلك|وإلا|بحيث|شريطة أن|على عكس",
+"استعارة|حبكة|بطل الرواية|تحفة فنية|السخرية|هجاء|سرد|الرمزية|تمثيل رمزي|نقد|نوع أدبي|تمهيد",
+"اختفى فجأة|زعلان|رائع|تباهى|ملتصق|أجواء|انسحب|أصلي|مبسوط جدا|مريب|أبدع|بهدوء",
+"ابن الكلب|ابن الحرام|زفت|أحمق|حمار|صلب / صعب المراس|أفسد|تملّق|اللعين|أكيد طبعا|يا للهول|تخرّف"
+];
+var AR_U=[
+"افترض|دعّم|تجريبي|نموذج فكري|تباين|فنّد|فرق دقيق|مقدمة|استقرأ|متماسك|صارم|معقول",
+"ائتماني|نوّع|العناية الواجبة|قابل للتوسع|تآزر|حقوق الملكية|قلّص|احتكار|مربح|معسر|ألزم|التكاليف العامة",
+"انحياز|مغالطة|استنتج|متشكك|موضوعي|ذاتي|برّر|شذوذ|استنبط|ضمني|صريح|ارتباط",
+"موجود في كل مكان|زائل|عملي|منعزل|مثابر|مقتصد|بليغ|مغمور|زائد عن الحاجة|متساهل|ضار|زاهد",
+"فاقم|تحايل على|أثبت|أدام|حسّن|استنزف|أكره|تنازل عن|أكّد مجددا|عجّل|سحر|خصّص",
+"الخطابة|خطاب|الإثارة الإعلامية|نشر|مصداقية|استقطاب|مراقبة|المجهولية|محلل|سبق صحفي|افتتاحية|ضجة إعلامية",
+"المساءلة|إهمال|قاضى|سابقة|نظام|اتهم|عفو|مسؤول|ثغرة قانونية|التزم|الإجراءات القانونية الواجبة|شهادة الزور",
+"نعمة في ثوب نقمة|قمة جبل الجليد|دار حول الموضوع|سلاح ذو حدين|قرأ ما بين السطور|فورا|سهر حتى الفجر يعمل|قطرة في محيط|لعب دور محامي الشيطان|اختصر الإجراءات|الفيل في الغرفة|بذل جهدا إضافيا",
+"منهك|محطّم|مسرور جدا|سرق|جنيه إسترليني|صاحبي|مشبوه|مبتذل|وقح ظريف|مذهول|بلا فلوس|احتال",
+"خرّب|ملعون|ما هذا بحق السماء|حقير|مزعج|ثقيل الظل|نذل|تفاهات|أبله|انقلع|غور|مؤخرة"
+];
+var AR_X=[
+"لا يوصف|الصدفة السعيدة|انتقالي|رنّان|شفاف|سريع الزوال|عذب|أثيري|مثالي حالم|موجز|سامي|رائق",
+"علم الوجود|نظرية المعرفة|الجدل|الأنانية الفلسفية|الحتمية|العدمية|التجريبية|الغائية|وجودي|بديهية|ثنائية|البراغماتية",
+"عقّد|شرح بإسهاب|برّأ|أبرأ من التهمة|تجنّب|استمال|غرس|هدّأ|استرضى|خلّص|تكاثر|نبذ",
+"متملّق|متمرّد|متباهي|كريم النفس|ماكر|شكلي|متزلّف|متعنّت|سرّي|عسير الفهم|صعب الإرضاء|لا مفر منه",
+"بقدر ما|إلى الحد الذي|بالضرورة|قبليا|ضد|في حد ذاته|بحكم الأمر الواقع|بحسن نية|الوضع الراهن|مؤقت|مع إجراء التعديلات اللازمة|بلا مقابل",
+"وضع فرضية|الإنتروبيا|عامل حفاز|مفارقة|تعايش|الكم|تقارب|التآكل|تركيب|متغير|القصور الذاتي|توازن",
+"هيمنة|حكم القلة|معارضة|عقوبات|حكم استبدادي|شعبوية|تعددية|انقلاب|الشتات|استفتاء|الجغرافيا السياسية|مارس الضغط",
+"دلالة ضمنية|المعنى الحرفي|تلطيف|مبالغة|الجمع بين المتناقضات|جناس|تعبير اصطلاحي|مصطلحات متخصصة|عامي|أعاد الصياغة|مزدوج المشاعر|تعبير مخفف"
+];
+var ARS=[AR_B,AR_M,AR_A,AR_U,AR_X].map(function(a){return a.map(function(x){return x.split("|")})});
+function wkey(i,nat,tgt,en,tr){var p=LV[i].p;if(nat==="tr"&&tgt==="en")return p+en;if(nat==="en"&&tgt==="tr")return "~"+p+tr;if(nat==="ro"&&(tgt==="en"||tgt==="tr"))return "n|"+tgt+"|"+(p==="b|"?"":p)+en;return "ar|"+nat+"|"+tgt+"|"+p+en}
+function buildLv(i){var R=ROS[i],A=ARS[i];return SRC[i].map(function(c,ci){return{n:c[0],e:c[1],w:c[2].split("|").map(function(x,wi){var q=x.split("="),en=q[0],tr=q[1],M={en:en,tr:tr,ro:R[ci][wi],ar:A[ci][wi]};return{en:M[tgt],tr:M[nat],k:wkey(i,nat,tgt,en,tr)}})}})}
+function nmA(t){return t.replace(/[\u064B-\u0652\u0640\u0670]/g,"").replace(/[\u0622\u0623\u0625\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/[\u0624\u0626]/g,"\u0621").replace(/[\u061F?!.,\u060C]/g,"").replace(/\s+/g,"").replace(/^\u0627\u0644/,"")}
+function altsOf(s){return s.replace(/\([^)]*\)/g,"").split(/\s*[\/,\u060C]\s*/).map(function(x){return x.trim()}).filter(function(x){return x.length>0})}
+function norm(t){return tgt==="ar"?nmA(t):nm(t)}
+var N4=["مبتدئ","متوسط","متقدم","خبير","متمكّن"],S4=["A1–A2: كلمات أساسية من الحياة اليومية.","B1–B2: للعمل والدراسة والسفر.","B2–C1: كلمات أكاديمية ومهنية من الحياة الواقعية.","C1: تفكير نقدي وأعمال رفيعة المستوى وقانون.","C2: لغة أدبية وفلسفية وراقية."];
+LV.forEach(function(L,i){L.n4=N4[i];L.s4=S4[i]});
+var CNA={"Selamlaşma":"التحيات","Yiyecek":"الطعام","İçecek":"المشروبات","İş & Ofis":"العمل والمكتب","Aile":"العائلة","Vücut":"الجسم","Ev":"المنزل","Okul":"المدرسة","Seyahat":"السفر","Alışveriş":"التسوق","Sağlık":"الصحة","Doğa & Hava":"الطبيعة والطقس","Hayvanlar":"الحيوانات","Renk & Sayı":"الألوان والأعداد","Duygular":"المشاعر","Fiiller":"الأفعال","Sıfatlar":"الصفات","Zaman":"الوقت","Günlük Konuşma":"حديث يومي","Günlük Yaşam":"الحياة اليومية","İş & Kariyer":"العمل والمسار المهني","Seyahat & Ulaşım":"السفر والمواصلات","Teknoloji":"التكنولوجيا","Sağlık & Spor":"الصحة والرياضة","İlişkiler":"العلاقات","Eğitim":"التعليم","Yemek & Restoran":"الطعام والمطاعم","Toplum & Haberler":"المجتمع والأخبار","Phrasal Verbs":"الأفعال المركبة","Günlük Argo":"عامية يومية","Sert Argo":"عامية قوية","Akademik":"الأكاديمية","İş Dünyası":"عالم الأعمال","Hukuk & Siyaset":"القانون والسياسة","Bilim & Teknoloji":"العلوم والتكنولوجيا","Sağlık & Psikoloji":"الصحة وعلم النفس","Karakter":"الشخصية","İleri Fiiller":"أفعال متقدمة","Deyimler":"التعابير الاصطلاحية","Ekonomi & Finans":"الاقتصاد والمال","Toplum & Medya":"المجتمع والإعلام","Doğa & Çevre":"الطبيعة والبيئة","Bağlaçlar":"أدوات الربط","Sanat & Edebiyat":"الفن والأدب","Argo & Konuşma Dili":"العامية ولغة الحديث","Ağır Argo (+18)":"عامية ثقيلة (+18)","Akademik Söylem":"الخطاب الأكاديمي","Üst Düzey İş":"أعمال رفيعة المستوى","Eleştirel Düşünme":"التفكير النقدي","Güçlü Sıfatlar":"صفات قوية","Gelişmiş Fiiller":"أفعال راقية","Medya & Analiz":"الإعلام والتحليل","Hukuk & Etik":"القانون والأخلاق","Deyimsel İfadeler":"عبارات اصطلاحية","İngiliz Argosu":"العامية البريطانية","Küfür & Argo (+18)":"الشتائم والعامية (+18)","Edebi Dil":"اللغة الأدبية","Felsefe":"الفلسفة","Ağdalı Fiiller":"أفعال متكلفة","Zorlu Sıfatlar":"صفات صعبة","Latince & Kalıplar":"لاتينية وعبارات ثابتة","Bilim İnsanı":"لغة العلماء","Siyaset & Güç":"السياسة والسلطة","Anlam İncelikleri":"دقائق المعنى"};
+var TN={tr:{en:"İngilizce",tr:"Türkçe",ar:"Arapça"},en:{en:"English",tr:"Turkish",ar:"Arabic"},ro:{en:"engleză",tr:"turcă",ar:"arabă"},ar:{en:"الإنجليزية",tr:"التركية",ar:"العربية"}};
+var TW={tr:{en:"İngilizcesini yaz",tr:"Türkçesini yaz",ar:"Arapçasını yaz"},en:{en:"Type it in English",tr:"Type it in Turkish",ar:"Type it in Arabic"},ro:{en:"Scrie în engleză",tr:"Scrie în turcă",ar:"Scrie în arabă"},ar:{en:"اكتب بالإنجليزية",tr:"اكتب بالتركية",ar:"اكتب بالعربية"}};
+LN.tr.ar="Arapça";LN.en.ar="Arabic";LN.ro.ar="Arabă";LN.ar={en:"الإنجليزية",tr:"التركية",ro:"الرومانية",ar:"العربية"};AU.ar="العربية";
+KB.ar={dir:"rtl",rows:["ض ص ث ق ف غ ع ه خ ح ج د ذ","ش س ي ب ل ا ت ن م ك ط","ئ ء ؤ ر ى ة و ز ظ أ إ آ"]};
+I.ar={title:"تدريب المفردات",progress:"التقدم العام",mix:"اختبار مختلط",back:"رجوع",t1:"البطاقات",t2:"اختبار",t3:"كتابة",t4:"لعبة",listen:"استمع",again:"لاحقاً",know:"تعلمتها",qask:"ما معنى الكلمة؟",next:"السؤال التالي",wask:"اكتب الكلمة",wl:"الكلمة",hint:"تلميح",check:"تحقق",tap:"اضغط البطاقة لترى المعنى",done:"تم!",donet:"تعلمت كل كلمات هذا الموضوع. ننتقل إلى الاختبار…",donea:"تعلمت كل كلمات هذا الموضوع من قبل. اضغط تبويب الاختبار أعلاه للمتابعة.",lc:" كلمة تم تعلمها",ok:"إجابة صحيحة!",ans:"الإجابة: ",sc:"صحيح: ",hintp:"تلميح: ",fl:"من الكلمات التي تعلمتها",fa:"من كل الكلمات",lk:"مقفل",lm:function(n){return "أكمل 50% من مستوى "+n+" أولاً."},hello:"مرحباً",profile:"الملف الشخصي",regt:"أهلاً بك",regs:"أنشئ حسابك وابدأ التعلم.",rn:"اسم المستخدم",rnat:"لغتك الأم",rtg:"اللغة التي تريد تعلمها",rgo:"ابدأ",rnote:"تُحفظ بياناتك على هذا الجهاز فقط.",rerr:"الرجاء كتابة اسم المستخدم.",soon:"قريباً",pw1:"أنشئ كلمة المرور",pw2:"أعد كتابة كلمة المرور",pwl:"كلمة المرور",pwmin:"يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",pwmatch:"كلمتا المرور غير متطابقتين.",pwbad:"كلمة المرور غير صحيحة.",pwwait:"محاولات كثيرة. انتظر 30 ثانية.",vt:"التحقق",vs:"حان وقت التحقق الأسبوعي. أدخل كلمة المرور.",vgo:"تحقق",forgot:"نسيت كلمة المرور",forgotq:"لا يمكن استعادة كلمة المرور. إذا تابعت فسيُحذف ملفك الشخصي وكل تقدمك على هذا الجهاز. هل أنت متأكد؟",ssub:"حدد كلمة مرور لحماية ملفك الشخصي. سيُطلب منك أسبوعياً.",save:"حفظ",endl:"إنهاء",endt:"إنهاء دورة اللغة",endm:function(l){return "سيُحذف تقدمك في "+l+". أدخل كلمة المرور للتأكيد."},cancel:"إلغاء",okb:"تأكيد",nextv:"التحقق القادم: ",mylangs:"لغاتي",lvl:"المستوى",cont:"متابعة",nostart:"لم تبدأ بعد",words:"كلمة",kdel:"حذف",kspace:"مسافة",kbsys:"استخدم لوحة مفاتيح الجهاز",kbapp:"استخدم لوحة مفاتيح التطبيق",lvdone:function(a,b){return "أحسنت! أنهيت مستوى "+a+" وانتقلت إلى مستوى "+b+"."},lvunl:function(b){return "تم فتح مستوى "+b+"!"},lvgo:"انتقل الآن",game:"لعبة",grules:"طابق كل كلمة مع معناها خلال 60 ثانية. الإجابة الصحيحة +10 والخاطئة −5. الأخطاء تعود إليك في الجولات القادمة.",gtime:"الوقت",gsc:"النقاط",gend:"انتهى الوقت!",gbest:"الأفضل",gagain:"العب مرة أخرى",gmiss:"كرر هذه الكلمات:",qdonet:"أجبت على جميع الكلمات بشكل صحيح. ننتقل إلى الكتابة…",wdonet:"كتبت جميع الكلمات بشكل صحيح. ننتقل إلى اللعبة…",restart:"ابدأ من جديد",left:"المتبقي",rlang:"الرجاء اختيار لغتك الأم واللغة التي تريد تعلمها.",nostore:"تنبيه: ذاكرة المتصفح معطّلة هنا. ستبقى بياناتك لهذه الجلسة فقط وتُحذف عند إعادة تحميل الصفحة.",ext:"اختبار تحديد المستوى",exi:"اختبار قصير لتحديد مستواك المناسب. إذا لم تعرف إجابة، اختر «لا أعرف» بدلاً من التخمين.",exdk:"لا أعرف",exres:"مستواك المبدئي:",exgo:"ابدأ من هذا المستوى",exskip:"تخطَّ وابدأ من البداية",exretake:"أعد اختبار تحديد المستوى",exp:"السؤال",i1t:"مرحباً بك في قسم التعلم!",i1:"اضغط البطاقة لترى المعنى، واستخدم «استمع» لسماع النطق. اضغط «تعلمتها» إذا كنت تعرف الكلمة، أو «لاحقاً» إذا لم تكن متأكداً. عند الانتهاء ستنتقل تلقائياً إلى الاختبار.",i2t:"مرحباً بك في قسم الاختبار!",i2:"ابحث عن مقابل الكلمة أعلاه بين الخيارات أدناه واضغط الإجابة الصحيحة. الكلمات التي تعرفها لن تعود، أما الأخطاء فتعود. عند الانتهاء ستنتقل إلى الكتابة.",i3t:"مرحباً بك في قسم الكتابة!",i3:"اكتب الكلمة التي تطابق المعنى الظاهر أعلاه. اضغط «تلميح» إذا تعثرت. الكلمات التي تعرفها لن تعود. عند الانتهاء ستنتقل إلى اللعبة."};
+var CKSVG="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>";
 function init(){
   $("rbrand").insertAdjacentHTML("afterbegin",document.querySelector(".brand svg").outerHTML);
   try{P=JSON.parse(localStorage.getItem("prof")||"null")}catch(e){P=null}
